@@ -34,3 +34,7 @@ Thumbs.db
 .serena/
 .audit-log.txt
 bash.exe.stackdump
+
+# Local runtime secrets and artifacts
+.env.local
+.env.*.local
