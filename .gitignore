@@ -32,3 +32,9 @@ Thumbs.db
 # AI tooling artifacts
 .archify/
 .serena/
+
+# Local runtime secrets and artifacts
+.audit-log.txt
+bash.exe.stackdump
+.env.local
+.env.*.local

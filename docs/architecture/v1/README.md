@@ -1,8 +1,8 @@
 # ERC-chart Architecture Documentation
 
 Version: 1.0 draft
-Date: 2026-07-30
-Status: Architecture baseline for implementation planning
+Date: 2026-12-08
+Status: Architecture baseline and full Signal-to-ERC-Chart migration planning
 
 This package defines the from-scratch architecture for **ERC-chart**, a Windows 10/11 x64 desktop charting application. The supplied Signal project is used only as a source of behavioral requirements and protocol evidence; its architecture and source code are not the implementation base.
 
@@ -16,7 +16,8 @@ The SDK implementation decision set introduced here is maintained under Jira Epi
 4. [Provider SDK Implementation Decisions](PROVIDER-SDK-IMPLEMENTATION-DECISIONS.md)
 5. [Reference Feature Catalogue](REFERENCE-FEATURE-CATALOG.md)
 6. [Implementation Backlog](IMPLEMENTATION-BACKLOG.md)
-7. Contract definitions in `contracts/`
+7. [Complete Trading Platform Backlog](COMPLETE-TRADING-PLATFORM-BACKLOG.md)
+8. Contract definitions in `contracts/`
 
 ## Package contents
 
@@ -27,7 +28,8 @@ The SDK implementation decision set introduced here is maintained under Jira Epi
 | `SDK-IMPLEMENTATION-DECISIONS.md`            | Detailed SDK/runtime decisions for clean `ta.*` authoring APIs, hidden data plumbing, incremental/MTF dependencies, dynamic provider/indicator configuration, and klinecharts settings synchronization                                              |
 | `PROVIDER-SDK-IMPLEMENTATION-DECISIONS.md`   | Detailed provider-plugin authoring contract: minimal adapter API, provider definition/configuration, instrument discovery, history/live normalization, Binomo-derived protocol requirements, and provider-vs-data-service responsibility boundaries |
 | `REFERENCE-FEATURE-CATALOG.md`               | Traceability from the supplied Signal source to MVP and post-MVP phases                                                                                                                                                                             |
-| `IMPLEMENTATION-BACKLOG.md`                  | Dependency-ordered implementation epics and definition of done                                                                                                                                                                                      |
+| `IMPLEMENTATION-BACKLOG.md`                  | Canonical MVP and complete Signal user-visible feature migration backlog                                                                                                                                                                            |
+| `COMPLETE-TRADING-PLATFORM-BACKLOG.md`       | Detailed CTP task IDs, dependencies, acceptance evidence, selective Signal migration, library adoption and memory-safety plan                                                                                                                       |
 | `contracts/erc-contracts.ts`                 | Illustrative TypeScript contracts for market data, providers, indicators, plots, signals, and IPC                                                                                                                                                   |
 | `contracts/plugin-manifest.schema.json`      | JSON Schema for installable provider and indicator plugin packages                                                                                                                                                                                  |
 | `contracts/workspace.schema.json`            | JSON Schema for the local MVP workspace document; drawing persistence is deliberately absent                                                                                                                                                        |
