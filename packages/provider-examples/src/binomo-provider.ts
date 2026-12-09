@@ -630,6 +630,9 @@ function createBinomoAdapter(
         host.logger.warn("BINOMO_CREDENTIAL_UNAVAILABLE");
       }
       if (sessionCookie !== null && host.websocket !== undefined) {
+        host.logger.warn("BINOMO_PHOENIX_CONNECT_ATTEMPT", {
+          cookieLength: sessionCookie.length,
+        });
         try {
           const socket = await host.websocket.connect(
             {

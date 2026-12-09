@@ -1,7 +1,22 @@
-# ERC-chart MVP Implementation Backlog
+# ERC-Chart Implementation Backlog — MVP and Signal Feature Migration
 
 Version: 1.0 draft
+Scope: Existing MVP plus complete, user-visible Signal feature parity
 Ordering: dependency order, not a calendar estimate
+
+The MVP epics below define the desktop foundation. The post-MVP migration
+program at the end of this document is also in scope: **all safe, user-visible
+Signal features are to be accounted for and migrated**, not only the current
+backtesting examples. The detailed task IDs, acceptance evidence, library
+decisions and dependency waves live in
+[`COMPLETE-TRADING-PLATFORM-BACKLOG.md`](COMPLETE-TRADING-PLATFORM-BACKLOG.md).
+The feature-by-feature source mapping lives in
+[`REFERENCE-FEATURE-CATALOG.md`](REFERENCE-FEATURE-CATALOG.md).
+
+Signal is the behavioral reference, not the implementation architecture.
+Retain ERC-Chart's Electron/TypeScript boundaries, canonical Data Service,
+Indicator SDK, klinecharts renderer and SQLite persistence. Do not re-create
+Signal's browser userscript runtime or custom chart engine.
 
 ## Global definition of done
 
@@ -305,29 +320,167 @@ An item is done only when:
 - setup/uninstall and upgrade preserve intended user data;
 - the release clearly identifies post-MVP exclusions.
 
-## Post-MVP Epic 10 — Signal broadcasting
+## Post-MVP Epic 10 — Signal broadcasting and consumer workflows
 
-- signal bus;
-- consumer plugin contract;
-- routing/filtering;
-- idempotency, retry, dead-letter, and audit;
-- provisional/finalized delivery rules;
-- failure and privacy model.
+- implement the typed, versioned `SignalCandidate` publication and consumer
+  subscription contracts (detailed tasks CTP-130–133);
+- preserve Signal direction, source, indicator instance, instrument,
+  timeframe, timestamp and custom metadata where the new contracts permit;
+- implement filtering, batching, cooldowns, routing, deduplication and
+  idempotency;
+- distinguish provisional/building-bar signals from finalized signals and
+  define correction/retraction behavior;
+- add bounded queues, backpressure, consumer isolation, retry/dead-letter,
+  audit and privacy controls;
+- add signal history/markers and chart-linked navigation.
 
-## Post-MVP Epic 11 — Replay and backtesting
+Acceptance: duplicate, late, out-of-order and corrected events are deterministic;
+one failed consumer cannot block the indicator runtime or other consumers;
+all retained events have bounded retention and redacted diagnostics.
 
-- replay clock;
-- live-like indicator execution;
-- compute workers;
-- backtest configuration/results;
-- trade navigation;
-- reference behavior parity catalogue closure.
+## Post-MVP Epic 11 — Replay and backtesting feature parity
 
-## Post-MVP Epic 12 — Execution and analysis
+- deterministic replay clock and independent replay session using the existing
+  Data Service and Indicator Runtime;
+- play, pause, step, seek, speed, reset, cursor, chart highlighting and replay
+  trade/signal navigation;
+- live-like indicator execution with confirmed/provisional and confirmed vs
+  rolling MTF semantics, no-lookahead and correct dependency cache invalidation;
+- backtest configuration: instrument/range/timeframe, indicator overrides,
+  calculation timeframe, hedge/both-direction mode, finalized-candle cutoff,
+  flat-candle policy and result filters;
+- conventional order-fill simulation and fixed-expiry/binary-contract
+  settlement as separate product-specific models;
+- worker/utility-process execution, progress, cancellation, deterministic
+  restart, bounded payloads and result persistence;
+- signal-flow diagnostics, accepted/skipped/deduplicated reasons, trade/result
+  tables and chart navigation;
+- equity/balance curve, win/loss/neutral counts, net P&L, payout/fees, drawdown
+  and stake-sequence statistics.
 
-- separate security/risk architecture approval;
-- trade execution;
-- result monitoring;
-- trade history/P&L;
-- optional stake modes;
-- optimizer/reporting.
+Detailed tasks: CTP-050–059. Acceptance requires deterministic golden fixtures,
+lookahead counterexamples, run reproducibility, failure/cancellation tests and
+large-history memory measurements.
+
+## Post-MVP Epic 12 — Risk, authorized execution and trade analysis
+
+- provider-independent trading domain, accounts, instruments, contract terms,
+  trade intents, orders, fills, positions and settlement contracts;
+- mandatory Risk Engine, account/exposure/drawdown limits, stale-data gates,
+  kill switches and operator confirmations;
+- Execution SDK/router, idempotent order lifecycle, `UNKNOWN` state handling,
+  broker reconciliation and one documented, explicitly permitted broker
+  adapter;
+- paper broker and simulated accounts before any real-money integration;
+- trade result monitoring, history import, normalization, grouping, portfolio
+  projections and reconciled P&L;
+- fixed-expiry stake modes (Original, Loss Martingale, Win Martingale and
+  combined Win/Loss recovery), progression persistence and sequence analysis
+  as simulation policies, not a bypass for live risk controls.
+
+Detailed tasks: CTP-040–043, CTP-060–062, CTP-080–104 and CTP-134–143.
+
+**Explicit exclusion:** do not port Signal's `DOMManager`, browser WebSocket
+interception, browser cookies, undocumented/private endpoints or userscript
+auto-clicking. Binomo automated execution remains excluded unless current
+written provider authorization and an independent legal/compliance review
+explicitly permit it. Use only official APIs whose terms allow the intended
+use.
+
+## Post-MVP Epic 13 — Full indicator, TA and authoring parity
+
+- verify the 8 Signal built-ins against the 8 existing ERC definitions; avoid
+  duplicate implementations and record any mathematical/UI differences;
+- migrate and verify all 21 Signal plugin indicators through the existing ERC
+  plugin/Indicator SDK and klinecharts adapter;
+- port the four Signal Pine reference scripts into TypeScript Indicator SDK
+  modules; do not embed a Pine interpreter or a second runtime;
+- complete the 36-function TA compatibility catalogue, retaining ERC's
+  existing incremental moving-average family, ATR, DMI, RSI, highest/lowest
+  and crossover kernels; add only proven missing semantics (including MACD,
+  Bollinger, Stochastic, True Range, ADX result compatibility, linreg, stdev,
+  rolling sum, source and normalize);
+- complete series/state/history/offset/nz, math, MTF security/timeframe,
+  signal and plot authoring contracts with bounded host operations;
+- map Signal line, hline, histogram, bands/fill, shapes, text, box/segment,
+  background/grid semantics onto klinecharts indicators/overlays and the
+  existing typed plot protocol;
+- implement indicator search/selection, category, duplicate instances,
+  config/style editing, panel controls, enable/disable, defaults, presets and
+  compatible JSON import/export;
+- establish golden parity fixtures for formula seeding/warm-up, inputs,
+  defaults, outputs, colors, plot positions, signals, confirmed/provisional
+  behavior, MTF and lifecycle cleanup.
+
+Detailed tasks: CTP-027–029 and CTP-074–079. The complete inventory is in the
+Reference Feature Catalogue and the CTP program backlog.
+
+## Post-MVP Epic 14 — Optimizer and reproducible research
+
+- migrate Signal seed/profile schema, validation, versions and preset workflow;
+- implement grid, matrix, staged and multi-indicator/multi-timeframe search;
+- support batch OHLC datasets and chronological day/month/custom splits;
+- add diagnostics, candidate comparisons, acceptance/rejection, out-of-sample
+  evaluation and walk-forward/overfitting controls;
+- persist run provenance and export/import JSON, CSV and HTML reports that can
+  restore the supported indicator/workspace configuration.
+
+Detailed tasks: CTP-150–156.
+
+## Post-MVP Epic 15 — Persistence and portable data workflows
+
+- migrate safe IndexedDB/localStorage user workflows to versioned SQLite
+  persistence, reusing the current `node:sqlite` WAL storage implementation;
+- persist drawings/overlays, chart layouts, indicator configuration,
+  replay/backtest settings, optimizer seeds, presets and result metadata;
+- add streaming/chunked CSV/JSON OHLC/trade-history import and data validation;
+- add export for candles, signals, trade history, P&L, replay/backtest and
+  optimizer results;
+- add validated Signal config/seed import compatibility with preview,
+  mapping report and rollback-safe apply.
+
+Detailed tasks: CTP-160–164.
+
+## Post-MVP Epic 16 — Desktop memory/performance safety
+
+- define measured CPU/memory budgets for renderer, chart series, indicator
+  workers, plugin workers and replay/backtest/optimizer jobs;
+- bound job queues and concurrency, transfer/reuse typed arrays, avoid repeated
+  full-history copies, add cancellation/disposal and cache eviction;
+- measure 4 chart slots × 5 indicators with large histories, live updates and
+  repeated job start/cancel/restart;
+- add soak tests, memory pressure telemetry, job admission control and graceful
+  degradation; a crashed worker must not close unrelated charts.
+
+Detailed tasks: CTP-170–175.
+
+## Post-MVP Epic 17 — Library adoption and dependency governance
+
+- reuse current klinecharts, Indicator SDK, React, Ajv, Electron utilityProcess,
+  Web Worker and `node:sqlite`; do not install equivalent duplicate platforms;
+- assess klinecharts upgrade from installed 10.0.3 to 10.1.1 against existing
+  chart/indicator/overlay regression tests before changing the lockfile;
+- evaluate TanStack Table v9 + Virtual for large result/history tables;
+- adopt decimal.js for exact financial-domain arithmetic after fixing rounding
+  and currency policies; PapaParse for CSV boundaries; fast-check as a
+  development-only property-testing tool;
+- consider Radix UI primitives incrementally for accessibility-sensitive
+  controls; use trading-signals only as an optional independent TA test oracle;
+- benchmark uPlot only for dense secondary time-series if existing chart
+  rendering is a measured bottleneck; do not add a second primary price chart;
+- reject stale/overlapping TA packages and duplicate Zod/SQLite/worker/chart
+  frameworks unless an ADR proves a need.
+
+Detailed tasks: CTP-180–188. Library decisions are candidates; no dependency is
+installed until the owning task verifies version, license, advisories,
+compatibility and benchmark impact.
+
+## Program completion and traceability
+
+Every user-visible feature in `REFERENCE-FEATURE-CATALOG.md` must be marked as
+already implemented with parity evidence, migrated with acceptance tests,
+replaced by an approved desktop/library equivalent, explicitly excluded for a
+security/legal reason, or left as a named product decision. “All Signal
+features” refers to behavior and workflows, **not** carrying the legacy
+userscript architecture, browser monkey-patches, insecure endpoint handling or
+browser memory model into the desktop app.
