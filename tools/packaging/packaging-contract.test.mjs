@@ -22,12 +22,12 @@ import {
 } from "./packaging-contract.mjs";
 
 test("defines klinecharts architecture release identity", () => {
-  assert.equal(applicationVersion, "1.1.3");
+  assert.equal(applicationVersion, "1.1.4");
   assert.equal(packageIdentityName, "erc-chart-desktop-app");
-  assert.equal(releaseTag(applicationVersion), "v1.1.3");
+  assert.equal(releaseTag(applicationVersion), "v1.1.4");
   assert.equal(
     installerArtifactName(applicationVersion),
-    "ERC-Chart-Setup-1.1.3.exe",
+    "ERC-Chart-Setup-1.1.4.exe",
   );
 });
 
@@ -156,7 +156,7 @@ test("creates packaged smoke arguments without a development entry path", () => 
 });
 
 test("requires the packaged ASAR manifest to carry the release version", () => {
-  assert.doesNotThrow(() => assertPackagedVersion("1.1.3"));
+  assert.doesNotThrow(() => assertPackagedVersion("1.1.4"));
   assert.throws(
     () => assertPackagedVersion("0.1.0-dev.1"),
     /Packaged application/,
