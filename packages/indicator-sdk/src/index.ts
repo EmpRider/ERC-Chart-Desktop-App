@@ -14,7 +14,14 @@ import {
   type SegmentHandle,
 } from "./plot.js";
 import { ta as runtimeTa } from "./ta.js";
-import type { DmiPoint, MovingAverageType } from "./ta.js";
+import type {
+  BollingerBandsSeries,
+  DmiPoint,
+  MacdSeries,
+  MovingAverageType,
+  PriceSource,
+  StochSeries,
+} from "./ta.js";
 import type { ShapeKind, ShapeLocation, TextSize } from "./constants.js";
 
 export {
@@ -172,8 +179,28 @@ export type IndicatorOverlay = IndicatorLineSegment | IndicatorBox;
 
 export { history, type SeriesNumber } from "./series.js";
 
-export { movingAverageTypes } from "./ta.js";
-export type { DmiPoint, MovingAverageType } from "./ta.js";
+export {
+  adx,
+  bollingerBands,
+  linreg,
+  macd,
+  movingAverageTypes,
+  normalize,
+  rma,
+  source,
+  stdev,
+  stoch,
+  sum,
+  tr,
+} from "./ta.js";
+export type {
+  BollingerBandsSeries,
+  DmiPoint,
+  MacdSeries,
+  MovingAverageType,
+  PriceSource,
+  StochSeries,
+} from "./ta.js";
 
 export interface TechnicalAnalysisApi {
   readonly sma: (
@@ -198,6 +225,50 @@ export interface TechnicalAnalysisApi {
   readonly lowest: (valueOrLength: number, period?: number) => number;
   readonly crossover: (left: number, right: number) => boolean;
   readonly crossunder: (left: number, right: number) => boolean;
+  readonly sum: (
+    valuesOrLength: readonly number[] | number,
+    period?: number,
+  ) => number[] | number;
+  readonly stdev: (
+    valuesOrLength: readonly number[] | number,
+    period?: number,
+  ) => number[] | number;
+  readonly linreg: (
+    valuesOrLength: readonly number[] | number,
+    period?: number,
+  ) => number[] | number;
+  readonly normalize: (
+    valuesOrLength: readonly number[] | number,
+    period?: number,
+  ) => number[] | number;
+  readonly macd: (
+    values: readonly number[],
+    fast?: number,
+    slow?: number,
+    signal?: number,
+  ) => MacdSeries;
+  readonly bollingerBands: (
+    values: readonly number[],
+    period?: number,
+    mult?: number,
+  ) => BollingerBandsSeries;
+  readonly stoch: (
+    candles: readonly import("@erc-chart/contracts").Candle[],
+    period?: number,
+    smooth?: number,
+  ) => StochSeries;
+  readonly source: (
+    candles: readonly import("@erc-chart/contracts").Candle[],
+    source?: PriceSource,
+  ) => number[];
+  readonly rma: (values: readonly number[], period: number) => number[];
+  readonly adx: (
+    candles: readonly import("@erc-chart/contracts").Candle[],
+    period?: number,
+  ) => { plusDI: number[]; minusDI: number[]; adx: number[] };
+  readonly tr: (
+    candles: readonly import("@erc-chart/contracts").Candle[],
+  ) => number[];
 }
 
 export const ta: TechnicalAnalysisApi = runtimeTa as TechnicalAnalysisApi;
