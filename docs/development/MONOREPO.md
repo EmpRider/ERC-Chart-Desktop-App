@@ -128,3 +128,4 @@ retargeted. Prior tags and changelog entries remain historical records.
 Automatic updates remain disabled; production code signing is an open release
 gate. `test:performance` explicitly reports **NOT MEASURED** and cannot satisfy
 the measured application performance gate.
+trivial
