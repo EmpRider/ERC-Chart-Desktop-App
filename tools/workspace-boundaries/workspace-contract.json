@@ -73,7 +73,8 @@
       "packages/indicator-sdk",
       "packages/indicator-runtime",
       "packages/storage"
-    ]
+    ],
+    "packages/replay": ["packages/contracts"]
   },
   "dynamicImportFiles": ["packages/indicator-runtime/src/worker-entry.ts"]
 }

@@ -9,6 +9,7 @@ import {
   recordSignalDependency,
   sourceSignalDependency,
 } from "./internal/signals.js";
+import * as taExtensions from "./ta-extensions.js";
 
 export const movingAverageTypes = [
   "sma",
@@ -56,7 +57,7 @@ export interface DmiSeries {
   readonly minusDI: number[];
 }
 
-class RollingWindow {
+export class RollingWindow {
   readonly #capacity: number;
   readonly #values: number[];
   #start = 0;
@@ -1212,6 +1213,17 @@ export interface TechnicalAnalysisApi {
   readonly createRsiKernel: typeof createRsiKernel;
   readonly highest: typeof highest;
   readonly lowest: typeof lowest;
+  readonly sum: typeof sum;
+  readonly stdev: typeof stdev;
+  readonly linreg: typeof linreg;
+  readonly normalize: typeof normalize;
+  readonly macd: typeof taExtensions.macd;
+  readonly bollingerBands: typeof taExtensions.bollingerBands;
+  readonly stoch: typeof taExtensions.stoch;
+  readonly source: typeof taExtensions.source;
+  readonly rma: typeof taExtensions.rma;
+  readonly adx: typeof taExtensions.adx;
+  readonly tr: typeof taExtensions.tr;
   readonly crossover: typeof crossover;
   readonly crossunder: typeof crossunder;
   readonly createHighestKernel: typeof createHighestKernel;
@@ -1234,6 +1246,17 @@ export const ta: TechnicalAnalysisApi = Object.freeze({
   createRsiKernel,
   highest,
   lowest,
+  sum,
+  stdev,
+  linreg,
+  normalize,
+  macd: taExtensions.macd,
+  bollingerBands: taExtensions.bollingerBands,
+  stoch: taExtensions.stoch,
+  source: taExtensions.source,
+  rma: taExtensions.rma,
+  adx: taExtensions.adx,
+  tr: taExtensions.tr,
   crossover,
   crossunder,
   createHighestKernel,
@@ -1519,3 +1542,77 @@ export function ema(
     authored.hiddenCallsite,
   );
 }
+
+/**
+ * Rolling sum over the authoring window. Batch form sums a full series.
+ */
+export function sum(
+  valuesOrLength: readonly number[] | number,
+  period?: number,
+): number[] | number {
+  if (typeof valuesOrLength !== "number") {
+    return taExtensions.sum(valuesOrLength, period ?? 14);
+  }
+  return numericCall("sum", valuesOrLength, period, undefined, (length) =>
+    taExtensions.createSumKernel(length),
+  );
+}
+
+/** Population standard deviation over a fixed window. */
+export function stdev(
+  valuesOrLength: readonly number[] | number,
+  period?: number,
+): number[] | number {
+  if (typeof valuesOrLength !== "number") {
+    return taExtensions.stdev(valuesOrLength, period ?? 14);
+  }
+  return numericCall("stdev", valuesOrLength, period, undefined, (length) =>
+    taExtensions.createStdevKernel(length),
+  );
+}
+
+/** Linear regression value at the newest bar. */
+export function linreg(
+  valuesOrLength: readonly number[] | number,
+  period?: number,
+): number[] | number {
+  if (typeof valuesOrLength !== "number") {
+    return taExtensions.linreg(valuesOrLength, period ?? 14);
+  }
+  return numericCall("linreg", valuesOrLength, period, undefined, (length) =>
+    taExtensions.createLinregKernel(length),
+  );
+}
+
+/** Min-max normalization to [0, 1] over a fixed window. */
+export function normalize(
+  valuesOrLength: readonly number[] | number,
+  period?: number,
+): number[] | number {
+  if (typeof valuesOrLength !== "number") {
+    return taExtensions.normalize(valuesOrLength, period ?? 14);
+  }
+  return numericCall("normalize", valuesOrLength, period, undefined, (length) =>
+    taExtensions.createNormalizeKernel(length),
+  );
+}
+
+export {
+  type BollingerBandsPoint,
+  type BollingerBandsSeries,
+  type MacdPoint,
+  type MacdSeries,
+  type PriceSource,
+  type StochPoint,
+  type StochSeries,
+  adx,
+  bollingerBands,
+  createBollingerBandsKernel,
+  createMacdKernel,
+  createStochKernel,
+  macd,
+  rma,
+  source,
+  stoch,
+  tr,
+} from "./ta-extensions.js";

@@ -14,6 +14,8 @@
     { "path": "./packages/indicator-runtime" },
     { "path": "./packages/renderer" },
     { "path": "./packages/testing" },
+    { "path": "./packages/risk-engine" },
+    { "path": "./packages/replay" },
     { "path": "./apps/desktop" }
   ]
 }
