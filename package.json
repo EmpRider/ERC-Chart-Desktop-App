@@ -43,15 +43,16 @@
     "@eslint/js": "10.0.1",
     "@types/node": "26.4.0",
     "@typescript/native": "npm:typescript@7.0.2",
-    "electron": "44.0.0",
-    "electron-builder": "26.15.3",
+    "electron": "44.12.2",
+    "electron-builder": "26.18.0",
     "esbuild": "0.28.2",
-    "eslint": "10.9.1",
+    "eslint": "10.16.0",
     "globals": "17.11.0",
     "linkedom": "0.18.13",
     "prettier": "3.9.6",
     "typescript": "npm:@typescript/typescript6@6.0.2",
-    "typescript-eslint": "8.68.0"
+    "typescript-eslint": "8.68.0",
+    "cross-spawn": "8.0.0"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
@@ -60,6 +61,7 @@
   "overrides": {
     "brace-expansion": "5.0.12",
     "http-cache-semantics": "4.3.0",
-    "undici": "8.12.2"
+    "undici": "8.12.2",
+    "tar": "8.1.7"
   }
 }

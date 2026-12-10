@@ -63,11 +63,16 @@ if (matchingRelease !== undefined && matchingRelease.draft !== true) {
 if (tagResponse.status === 200 && matchingRelease === undefined) {
   throw new Error(`Tag ${tag} exists without its release.`);
 }
-const curatedNotes = `# v1.1.2 Indicator Runtime Hotfix
+const curatedNotes = `# v1.1.4 Drawing tools integration (Epic 6)
 
-Fixes standard same-timeframe plugin indicators that could render only n/a by evaluating them directly from the exact chart candles instead of reacquiring redundant provider history.
+Adds 9 drawing tools to the chart toolbar — trend line, horizontal line,
+vertical line, Fibonacci, price channel, parallel lines, brush, rectangle, and
+annotation — with color picker, width slider, undo/redo, and clear controls.
+Session-only persistence per DRAW-009.
 
-Provider-backed acquisition remains for multi-timeframe, explicitly different-timeframe, and Heikin Ashi inputs.
+Fixes standard same-timeframe plugin indicators that could render only n/a by
+evaluating them directly from the exact chart candles instead of reacquiring
+redundant provider history.
 `;
 const generatedNotes = await request(
   `${apiRoot}/releases/generate-notes`,
