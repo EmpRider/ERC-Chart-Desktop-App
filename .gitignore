@@ -1677,3 +1677,4 @@ agentdb.db-wal
 .claude-flow/metrics/test-gaps.json
 .swarm/model-router-state.json
 .agentic-qe/logs/2026-12-09.md
+.cursor/rules/signal-reference-only.mdc
