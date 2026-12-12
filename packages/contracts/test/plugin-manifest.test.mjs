@@ -34,7 +34,7 @@ test("exports the architecture JSON Schema without contract drift", async () => 
   const documented = JSON.parse(
     await readFile(
       new URL(
-        "../../../docs/architecture/v1/contracts/plugin-manifest.schema.json",
+        "../../../docs/architecture/contracts/plugin-manifest.schema.json",
         import.meta.url,
       ),
       "utf8",

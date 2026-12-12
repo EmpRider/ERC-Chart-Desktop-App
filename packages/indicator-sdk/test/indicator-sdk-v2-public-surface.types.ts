@@ -13,6 +13,7 @@ import {
   type InputOptions,
   type MovingAverageType,
   type PlotOptions,
+  type PriceSource,
   type SeriesNumber,
   type SignalOptions,
 } from "../src/index.js";
@@ -39,8 +40,10 @@ void signalOptions;
 
 const inputOptions: InputOptions = { title: "Length" };
 const plotOptions: PlotOptions = { title: "Average" };
+const publicPriceSource: PriceSource = "close";
 void inputOptions;
 void plotOptions;
+void publicPriceSource;
 
 // Persistence identity belongs to the compiler/SDK in v2.
 // @ts-expect-error input persistence keys are not part of the public v2 API
@@ -57,8 +60,6 @@ import { series } from "../src/index.js";
 import { priceSources } from "../src/index.js";
 // @ts-expect-error public v2 authoring does not expose candle source switching
 import { priceValue } from "../src/index.js";
-// @ts-expect-error source-token types are compiler/runtime-owned
-import type { PriceSource } from "../src/index.js";
 // @ts-expect-error callback bar/context types are not public authoring API
 import type { IndicatorBar } from "../src/index.js";
 // @ts-expect-error callback calculation types are not public authoring API
@@ -68,10 +69,8 @@ import { inputOptions as legacyInputOptions } from "../src/index.js";
 void series;
 void priceSources;
 void priceValue;
-declare const priceSource: PriceSource;
 declare const indicatorBar: IndicatorBar;
 declare const indicatorCalculation: IndicatorCalculation;
-void priceSource;
 void indicatorBar;
 void indicatorCalculation;
 void legacyInputOptions;

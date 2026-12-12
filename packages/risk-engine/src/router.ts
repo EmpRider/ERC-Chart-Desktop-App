@@ -11,15 +11,21 @@ import { validateOrderTransition } from "@erc-chart/contracts";
 // adapter is registered here, every route attempt is blocked. Never enable live trading.
 export interface ExecutionAdapter {
   readonly providerId: string;
-  readonly place: (order: Order) => Promise<{ readonly status: OrderStatus; readonly reason?: string }>;
-  readonly cancel: (orderId: string) => Promise<{ readonly status: OrderStatus }>;
+  readonly place: (
+    order: Order,
+  ) => Promise<{ readonly status: OrderStatus; readonly reason?: string }>;
+  readonly cancel: (
+    orderId: string,
+  ) => Promise<{ readonly status: OrderStatus }>;
 }
 
-// Discriminated union; cannot be an interface.
-// eslint-disable-next-line @typescript-eslint/consistent-type-definitions
 export type RouteResult =
   | { readonly kind: "placed"; readonly order: Order }
-  | { readonly kind: "rejected"; readonly reason: string; readonly order: Order }
+  | {
+      readonly kind: "rejected";
+      readonly reason: string;
+      readonly order: Order;
+    }
   | { readonly kind: "blocked"; readonly reason: string };
 
 export interface RouterConfig {
@@ -27,7 +33,12 @@ export interface RouterConfig {
   readonly maxOrdersPerWindow: number;
 }
 
-const TERMINAL: readonly OrderStatus[] = ["filled", "canceled", "rejected", "expired"];
+const TERMINAL: readonly OrderStatus[] = [
+  "filled",
+  "canceled",
+  "rejected",
+  "expired",
+];
 
 export class ExecutionRouter {
   private readonly orders = new Map<string, Order>();
@@ -96,15 +107,22 @@ export class ExecutionRouter {
       filledQuantity: 0,
       remainingQuantity: intent.quantity,
       ...(intent.price !== undefined ? { price: intent.price } : {}),
-      ...(intent.stopPrice !== undefined ? { stopPrice: intent.stopPrice } : {}),
-      ...(intent.timeInForce !== undefined ? { timeInForce: intent.timeInForce } : {}),
-      ...(intent.clientOrderId !== undefined ? { clientOrderId: intent.clientOrderId } : {}),
+      ...(intent.stopPrice !== undefined
+        ? { stopPrice: intent.stopPrice }
+        : {}),
+      ...(intent.timeInForce !== undefined
+        ? { timeInForce: intent.timeInForce }
+        : {}),
+      ...(intent.clientOrderId !== undefined
+        ? { clientOrderId: intent.clientOrderId }
+        : {}),
       createdAtMs: nowMs,
       updatedAtMs: nowMs,
     };
 
     this.orders.set(orderId, order);
-    if (intent.clientOrderId !== undefined) this.byClientId.set(intent.clientOrderId, orderId);
+    if (intent.clientOrderId !== undefined)
+      this.byClientId.set(intent.clientOrderId, orderId);
     this.recentTimestamps.push(nowMs);
 
     // Single attempt; uncertain outcomes are rejected, never blindly retried.
@@ -118,7 +136,11 @@ export class ExecutionRouter {
       };
       this.orders.set(orderId, settled);
       if (settled.status === "rejected") {
-        return { kind: "rejected", reason: ack.reason ?? "rejected", order: settled };
+        return {
+          kind: "rejected",
+          reason: ack.reason ?? "rejected",
+          order: settled,
+        };
       }
       return { kind: "placed", order: settled };
     } catch (error) {

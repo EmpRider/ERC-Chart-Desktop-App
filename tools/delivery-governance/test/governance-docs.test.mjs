@@ -11,7 +11,7 @@ const root = new URL("../../../", import.meta.url);
 const read = (name) => readFile(new URL(name, root), "utf8");
 
 test("review runbook distinguishes machine gates from manual AI evidence", async () => {
-  const runbook = await read("docs/governance/REVIEW-RUNBOOK.md");
+  const runbook = await read("docs/governance/delivery-governance.md");
   const required = [
     "Deterministic checks run before any AI review",
     "/agentic_review",
@@ -55,7 +55,7 @@ test("review runbook distinguishes machine gates from manual AI evidence", async
 });
 
 test("application contract declares every stable script and handoff", async () => {
-  const contract = await read("docs/governance/APPLICATION-GATE-CONTRACT.md");
+  const contract = await read("docs/governance/delivery-governance.md");
   for (const script of [
     ...REQUIRED_APPLICATION_SCRIPTS,
     ...REQUIRED_WINDOWS_SCRIPTS,
@@ -75,7 +75,7 @@ test("application contract declares every stable script and handoff", async () =
 });
 
 test("calibration procedure requires two levels and honest provider evidence", async () => {
-  const procedure = await read("docs/governance/CALIBRATION-PROCEDURE.md");
+  const procedure = await read("docs/governance/delivery-governance.md");
   for (const phrase of [
     "same `EmpRider` identity",
     "Level 1: Task-to-Epic",
@@ -98,7 +98,7 @@ test("calibration procedure requires two levels and honest provider evidence", a
 
 test("solo-maintainer amendment preserves the enforceable boundary", async () => {
   const design = await read(
-    "docs/superpowers/specs/2026-07-31-solo-maintainer-review-governance-design.md",
+    "docs/history/governance/2026-07-31-solo-maintainer-review-governance-design.md",
   );
   for (const phrase of [
     "GitHub-enforced merge conditions",

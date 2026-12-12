@@ -14,14 +14,14 @@ const requiredCapacityGuidance = [
 ];
 
 test("calibration procedure explains active and unavailable Qodo capacity evidence", async () => {
-  const procedure = await read("docs/governance/CALIBRATION-PROCEDURE.md");
+  const procedure = await read("docs/governance/delivery-governance.md");
   for (const phrase of requiredCapacityGuidance) {
     assert.ok(procedure.includes(phrase), phrase);
   }
 });
 
 test("review runbook explains active and unavailable Qodo capacity evidence", async () => {
-  const runbook = await read("docs/governance/REVIEW-RUNBOOK.md");
+  const runbook = await read("docs/governance/delivery-governance.md");
   for (const phrase of requiredCapacityGuidance) {
     assert.ok(runbook.includes(phrase), phrase);
   }

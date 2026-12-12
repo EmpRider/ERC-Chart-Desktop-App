@@ -49,12 +49,12 @@ const SECRET_PATTERNS = [
 
 const SCHEMA_EXAMPLES = [
   [
-    "docs/architecture/v1/contracts/plugin-manifest.schema.json",
-    "docs/architecture/v1/examples/binomo-provider.plugin.json",
+    "docs/architecture/contracts/plugin-manifest.schema.json",
+    "docs/architecture/examples/binomo-provider.plugin.json",
   ],
   [
-    "docs/architecture/v1/contracts/workspace.schema.json",
-    "docs/architecture/v1/examples/sample-workspace.json",
+    "docs/architecture/contracts/workspace.schema.json",
+    "docs/architecture/examples/sample-workspace.json",
   ],
   [
     "docs/governance/calibration-evidence.schema.json",

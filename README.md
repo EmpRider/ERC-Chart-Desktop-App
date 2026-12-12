@@ -1,44 +1,30 @@
 # ERC-Chart Desktop App
 
-ERC-Chart is a Windows desktop charting application planned around a
-TypeScript/Electron architecture. The MVP will connect to Binomo market data,
-render up to four charts per window, support technical indicators and drawing
-tools, and load JavaScript/TypeScript plugins in controlled runtimes.
+ERC-Chart is a Windows 10/11 x64 TypeScript/Electron desktop charting application. Source version 1.1.4 includes provider/history integration, klinecharts, the Indicator SDK v2 runtime, plugin management, recoverable workspace sessions, and integrated drawing tools.
 
-The application is being designed and implemented from scratch. The supplied
-Signal project is reference material for required behavior only and is not part
-of this repository.
+The product uses Binomo as its first market-data provider. The application is designed around four chart slots per window, isolated provider/indicator execution, secure credential handling, and a canonical data-service boundary.
 
-Indicators can use the [Pine-inspired authoring API](docs/development/INDICATOR-AUTHORING.md)
-with `defineIndicator`, `input`, `ta`, and `plot`, without manually declaring
-output arrays or compatibility metadata.
+## Project documentation
 
-## Current status
+Start with the [documentation portal](docs/README.md). It links product requirements, architecture, contracts, implementation guides, validation evidence, roadmaps, governance rules, and dated historical design records.
 
-Source version `1.1.4` includes live provider/history integration, klinecharts,
-indicator workers, plugin management, recoverable per-instance workspace
-sessions, and integrated drawing tools. Canonical market data and SQLite
-operations now run in the data utility process; main retains provider
-supervision, privileged operations, and credentials. History uses an
-identity-versioned cache; drawings remain session-only.
+Key references:
 
-Local validation on 2026-09-07 passed build, typecheck, lint, focused regressions,
-boundaries, real-process history/live/crash checks, fresh-process cache reuse,
-shared-storage autosaves/recovery, and synthetic stress. **Phase 6 remains open**
-for required failure-path and manual shared-profile/recovery validation.
-Full application performance and release/provider approval remain separate
-release gates. These are source-check results, not a newly verified installer.
-Automatic updates are excluded; production signing remains gated.
+- [Product requirements and MVP scope](docs/product/requirements.md)
+- [Architecture index](docs/architecture/README.md)
+- [MVP and complete-platform roadmap](docs/roadmap/README.md)
+- [Implementation guides](docs/implementation/README.md)
+- [Data-integrity validation evidence](docs/implementation/validation/data-integrity-phase6-validation.md)
+- [Indicator SDK v2 status and evidence](docs/implementation/validation/indicator-sdk-v2-status-and-evidence.md)
+- [Delivery governance](docs/governance/delivery-governance.md)
+- [Release changelog](docs/releases/CHANGELOG.md)
 
-See [validation evidence and recovery instructions](docs/development/DATA-INTEGRITY-VALIDATION.md)
-for exact results, skipped tests, fixture limits, and remaining gates.
+## Validation and release status
 
-- [Architecture specification](docs/architecture/v1/ERC-chart-Architecture-Specification-v1.md)
-- [Architecture decisions](docs/architecture/v1/ARCHITECTURE-DECISIONS.md)
-- [Implementation backlog](docs/architecture/v1/IMPLEMENTATION-BACKLOG.md)
-- [Reference feature catalogue](docs/architecture/v1/REFERENCE-FEATURE-CATALOG.md)
-- [Monorepo development guide](docs/development/MONOREPO.md)
+The latest detailed data-integrity validation record in this repository is dated 2026-09-08; its Phase 6 operator checks remain distinct. On 2026-12-12, the automated root checks were rerun, replay and risk-engine were registered as workspaces, and the performance command was updated to run the synthetic benchmark suite plus native Electron runtime smoke checks (each with a 15-second readiness budget). This does not replace the specified four-chart/100,000-candle workload with frame-time, tick-to-paint, CPU, memory, and queue-depth measurements on the approved minimum PC. Installer packaging/smoke/checksum, production signing, hardware approval, provider approval, and final cache policy remain separate release/owner gates.
 
-Development proceeds through the approved Jira backlog and task-to-epic branch
-workflow. Install the pinned Node.js version from `.nvmrc`, then run `npm ci`
-from the repository root before using the root quality commands.
+Automatic updates remain excluded and production signing remains gated. Do not infer installer readiness or current release approval from source version 1.1.4.
+
+## Development
+
+Install the Node.js version pinned in .nvmrc, then run npm ci from the repository root before using the root quality commands.

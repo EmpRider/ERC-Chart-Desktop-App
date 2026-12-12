@@ -25,7 +25,7 @@ The requirement is full **behavioral feature parity** for safe, user-visible Sig
 | **TEST_ONLY**                | appears in tests/fixtures, no confirmed production implementation |
 | **UNKNOWN**                  | insufficient evidence to establish status                         |
 
-The authoritative task details and acceptance evidence are in [`IMPLEMENTATION-BACKLOG.md`](IMPLEMENTATION-BACKLOG.md) and [`COMPLETE-TRADING-PLATFORM-BACKLOG.md`](COMPLETE-TRADING-PLATFORM-BACKLOG.md). `CTP-###` references below point to the latter task IDs.
+The authoritative task details and acceptance evidence are in [`../roadmap/mvp-implementation-backlog.md`](../roadmap/mvp-implementation-backlog.md) and [`../roadmap/complete-trading-platform-backlog.md`](../roadmap/complete-trading-platform-backlog.md). `CTP-###` references below point to the latter task IDs.
 
 ---
 

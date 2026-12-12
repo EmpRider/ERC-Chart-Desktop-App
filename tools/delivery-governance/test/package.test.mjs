@@ -50,7 +50,7 @@ test("governance package pins its runtime and commands", async () => {
     packageJson.scripts["lint:markdown"],
     "node src/markdown-lint.mjs",
   );
-  assert.equal(packageJson.devDependencies.markdownlint, "0.41.1");
+  assert.equal(packageJson.devDependencies.markdownlint, "0.42.2");
   assert.equal(packageJson.devDependencies["jsonc-parser"], "3.3.1");
   assert.deepEqual(Object.keys(packageJson.scripts).sort(), [
     "lint:markdown",

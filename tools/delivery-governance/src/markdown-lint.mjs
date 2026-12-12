@@ -7,13 +7,27 @@ import { lint } from "markdownlint/promise";
 const repositoryRoot = path.resolve(process.cwd(), "../..");
 const excludedFiles = new Set([
   ".github/pull_request_template.md",
-  "docs/architecture/v1/ARCHITECTURE-DECISIONS.md",
-  "docs/architecture/v1/ERC-chart-Architecture-Specification-v1.md",
-  "docs/architecture/v1/IMPLEMENTATION-BACKLOG.md",
-  "docs/architecture/v1/README.md",
-  "docs/architecture/v1/REFERENCE-FEATURE-CATALOG.md",
+  "docs/architecture/decisions.md",
+  "docs/product/requirements.md",
+  "docs/architecture/system-architecture.md",
+  "docs/architecture/market-data-and-provider-runtime.md",
+  "docs/architecture/chart-indicator-plugin-architecture.md",
+  "docs/architecture/storage-security-reliability.md",
+  "docs/quality/verification-release-roadmap.md",
+  "docs/roadmap/mvp-implementation-backlog.md",
+  "docs/product/reference-feature-catalog.md",
+  "docs/roadmap/complete-trading-platform-backlog.md",
+  "docs/history/architecture/2026-12-08-legacy-architecture-index.md",
 ]);
-const excludedDirectories = new Set([".git", "node_modules"]);
+const excludedDirectories = new Set([
+  ".git",
+  "node_modules",
+  "_bmad",
+  ".agentic-qe",
+  ".claude-flow",
+  ".omc",
+  ".swarm",
+]);
 
 /** Collect markdown files covered by the repository governance lint policy. */
 async function collectMarkdownFiles(directory) {

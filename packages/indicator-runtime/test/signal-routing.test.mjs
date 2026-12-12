@@ -134,7 +134,10 @@ test("finalizedOnly filters provisional signals", async () => {
   router.publish(signal("fin", true));
   await router.whenIdle();
 
-  assert.deepEqual(delivered.map((s) => s.id), ["fin"]);
+  assert.deepEqual(
+    delivered.map((s) => s.id),
+    ["fin"],
+  );
 });
 
 test("consumer restart preserves isolation; pending dropped on unsubscribe", async () => {
@@ -153,7 +156,10 @@ test("consumer restart preserves isolation; pending dropped on unsubscribe", asy
 });
 
 test("audit retention bound enforced", async () => {
-  const router = new SignalRouter({ auditRetention: 3, maxDeliveryAttempts: 1 });
+  const router = new SignalRouter({
+    auditRetention: 3,
+    maxDeliveryAttempts: 1,
+  });
   router.subscribe("c1", (signal) => void signal);
   for (const id of ["a", "b", "c", "d"]) router.publish(signal(id));
   await router.whenIdle();

@@ -14,11 +14,11 @@
     "tools/*"
   ],
   "scripts": {
-    "format:check": "prettier --check apps packages docs/development tools/*.mjs tools/application-gates tools/delivery-governance tools/packaging tools/workspace-boundaries .github/workflows package.json tsconfig.base.json tsconfig.tests.json tsconfig.json eslint.config.mjs README.md",
+    "format:check": "prettier --check apps packages docs/implementation tools/*.mjs tools/application-gates tools/delivery-governance tools/packaging tools/workspace-boundaries .github/workflows package.json tsconfig.base.json tsconfig.tests.json tsconfig.json eslint.config.mjs README.md",
     "boundaries:check": "node tools/workspace-boundaries/src/cli.mjs",
     "lint": "npm run boundaries:check && eslint apps packages tools/*.mjs tools/application-gates tools/delivery-governance tools/packaging tools/workspace-boundaries eslint.config.mjs",
     "typecheck": "tsc -b --pretty false && tsc -p tsconfig.tests.json --pretty false",
-    "test:unit": "npm run build && node --test tools/delivery-governance/test/*.test.mjs apps/desktop/test/*.test.mjs packages/contracts/test/*.test.mjs packages/data-service/test/*.test.mjs packages/electron-main/test/*.test.mjs packages/indicator-runtime/test/*.test.mjs packages/indicator-sdk/test/*.test.mjs packages/preload/test/*.test.mjs packages/provider-runtime/test/*.test.mjs packages/provider-sdk/test/*.test.mjs packages/testing/test/*.test.mjs packages/renderer/test/*.test.mjs packages/storage/test/*.test.mjs",
+    "test:unit": "npm run build && node --test tools/delivery-governance/test/*.test.mjs apps/desktop/test/*.test.mjs packages/contracts/test/*.test.mjs packages/data-service/test/*.test.mjs packages/electron-main/test/*.test.mjs packages/indicator-runtime/test/*.test.mjs packages/indicator-sdk/test/*.test.mjs packages/preload/test/*.test.mjs packages/provider-runtime/test/*.test.mjs packages/provider-sdk/test/*.test.mjs packages/replay/test/*.test.mjs packages/risk-engine/test/*.test.mjs packages/testing/test/*.test.mjs packages/renderer/test/*.test.mjs packages/storage/test/*.test.mjs",
     "test:legacy-indicators": "npm run build && node --test packages/indicator-examples/test/*.test.mjs",
     "test:integration": "node --test tools/workspace-boundaries/test/*.test.mjs tools/packaging/*.test.mjs tools/*.test.mjs",
     "build": "node node_modules/@typescript/native/bin/tsc -b --pretty false --force",
@@ -26,12 +26,12 @@
     "build:plugins": "npm run build && node tools/build-all-plugins.mjs",
     "build:binomo-provider": "npm run build && node tools/build-binomo-provider.mjs",
     "build:atr-rope-utbot-indicator": "npm run build && node tools/build-atr-rope-utbot-indicator.mjs",
-    "start": "npm run build:runtime && electron apps/desktop/dist/main.js",
+    "start": "npm run build:runtime && node tools/electron-start.mjs",
     "smoke:electron": "npm run build:runtime && node tools/electron-smoke.mjs",
     "smoke:indicator-worker": "npm run build:runtime && node tools/electron-indicator-worker-smoke.mjs",
     "smoke:workspace-restart": "npm run build:runtime && node tools/electron-workspace-restart.mjs",
     "smoke:multi-instance": "npm run build:runtime && node tools/electron-multi-instance.mjs",
-    "test:performance": "node tools/application-gates/src/scaffold-performance.mjs && node tools/indicator-authoring-performance.mjs && node tools/indicator-history-performance.mjs && node tools/indicator-runtime-identity-performance.mjs && node tools/indicator-worker-materialization-performance.mjs && node tools/indicator-dependency-payload-performance.mjs && node tools/indicator-series-performance.mjs && node tools/indicator-ta-complexity-performance.mjs && node tools/indicator-drawings-performance.mjs && node tools/indicator-tick-performance.mjs && node tools/indicator-mtf-performance.mjs && node tools/renderer-mtf-alignment-performance.mjs && node tools/indicator-multichart-performance.mjs",
+    "test:performance": "node tools/indicator-authoring-performance.mjs && node tools/indicator-history-performance.mjs && node tools/indicator-runtime-identity-performance.mjs && node tools/indicator-worker-materialization-performance.mjs && node tools/indicator-dependency-payload-performance.mjs && node tools/indicator-series-performance.mjs && node tools/indicator-ta-complexity-performance.mjs && node tools/indicator-drawings-performance.mjs && node tools/indicator-tick-performance.mjs && node tools/indicator-mtf-performance.mjs && node tools/renderer-mtf-alignment-performance.mjs && node tools/indicator-multichart-performance.mjs && npm run smoke:electron",
     "audit:ci": "node tools/audit-ci.mjs",
     "version:check": "node tools/workspace-boundaries/src/cli.mjs",
     "package:win": "npm run build:runtime && node tools/packaging/prepare-package.mjs && electron-builder --config tools/packaging/electron-builder.config.mjs --win nsis --x64 --publish never",
@@ -39,7 +39,7 @@
     "checksum:installer": "node tools/packaging/write-checksum.mjs"
   },
   "devDependencies": {
-    "@electron/asar": "4.3.0",
+    "@electron/asar": "4.3.4",
     "@eslint/js": "10.0.1",
     "@types/node": "26.4.0",
     "@typescript/native": "npm:typescript@7.0.2",
@@ -48,10 +48,11 @@
     "esbuild": "0.28.2",
     "eslint": "10.16.0",
     "globals": "17.11.0",
+    "katex": "0.18.2",
     "linkedom": "0.18.13",
     "prettier": "3.9.6",
     "typescript": "npm:@typescript/typescript6@6.0.2",
-    "typescript-eslint": "8.68.0",
+    "typescript-eslint": "8.75.0",
     "cross-spawn": "8.0.0"
   },
   "allowScripts": {
@@ -60,7 +61,16 @@
   },
   "overrides": {
     "brace-expansion": "5.0.12",
+    "@electron/asar": "4.3.4",
+    "css-what": "8.1.0",
+    "fast-uri": "3.1.9",
+    "glob": "14.0.6",
     "http-cache-semantics": "4.3.0",
+    "katex": "0.18.2",
+    "minimatch": "11.0.12",
+    "micromark-extension-math": {
+      "katex": "0.18.2"
+    },
     "undici": "8.12.2",
     "tar": "8.1.7"
   }

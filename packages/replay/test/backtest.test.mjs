@@ -65,15 +65,29 @@ test("backtest is deterministic on identical fixture and config", () => {
 
 test("backtest accounting: finalEquity equals capital plus total realized pnl", () => {
   const result = runBacktest(baseConfig());
-  const realized = result.trades.reduce((sum, trade) => sum + (trade.realizedPnl ?? 0), 0);
+  const realized = result.trades.reduce(
+    (sum, trade) => sum + (trade.realizedPnl ?? 0),
+    0,
+  );
   assert.ok(Math.abs(result.totalPnl - realized) < 1e-9);
   assert.ok(Math.abs(result.finalEquity - (1000 + realized)) < 1e-9);
+  const fees = result.trades.reduce(
+    (sum, trade) => sum + trade.entry.fee + (trade.exit?.fee ?? 0),
+    0,
+  );
+  assert.ok(Math.abs(result.totalFees - fees) < 1e-9);
 });
 
 test("backtest hedge control allows simultaneous long and short", () => {
   const noHedge = runBacktest({ ...baseConfig(), hedge: false });
   const hedged = runBacktest({ ...baseConfig(), hedge: true });
-  assert.ok(hedged.trades.length >= noHedge.trades.length);
+  const long = hedged.trades.find((trade) => trade.side === "long");
+  const short = hedged.trades.find((trade) => trade.side === "short");
+  assert.ok(long?.exit);
+  assert.ok(short?.exit);
+  assert.ok(long.entry.atMs < short.exit.atMs);
+  assert.ok(short.entry.atMs < long.exit.atMs);
+  assert.ok(noHedge.trades.length > hedged.trades.length);
 });
 
 test("backtest flat-candle skip control records skip reasons", () => {
@@ -107,7 +121,10 @@ test("backtest session bounds skip outside-session candles", () => {
 
 test("backtest calc-timeframe aggregation changes evaluation granularity", () => {
   const base = runBacktest(baseConfig());
-  const aggregated = runBacktest({ ...baseConfig(), calcTimeframeSeconds: 180 });
+  const aggregated = runBacktest({
+    ...baseConfig(),
+    calcTimeframeSeconds: 180,
+  });
   assert.ok(aggregated.trades.length <= base.trades.length);
 });
 

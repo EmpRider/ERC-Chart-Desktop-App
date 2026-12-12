@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import electronPath from "electron";
 import {
   createElectronArguments,
+  createElectronChildEnvironment,
   runIndependentElectronProcesses,
 } from "./electron-smoke-process.mjs";
 
@@ -39,10 +40,7 @@ export async function runMultiInstanceSmoke({
         executable,
         args: createElectronArguments({ userDataPath, entryPath }),
         cwd: applicationRoot,
-        env: {
-          ...environment,
-          ELECTRON_DISABLE_SECURITY_WARNINGS: "true",
-        },
+        env: createElectronChildEnvironment(environment),
         timeoutMs: 15_000,
         readyMarker: "ERC_CHART_SMOKE_READY",
       })),

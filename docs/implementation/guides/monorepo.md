@@ -1,7 +1,7 @@
 # TypeScript Monorepo
 
 For scalar indicator development with generated inputs/plots and incremental
-worker execution, see [Indicator authoring](INDICATOR-AUTHORING.md).
+worker execution, see [Indicator authoring](indicator-authoring.md).
 
 ## Toolchain
 
@@ -105,8 +105,8 @@ Main supervises providers and mediates credential/network access; it no longer
 opens SQLite or creates the canonical data service. Each application instance
 uses independent session/owner IDs; the renderer retains workspace schema v1.
 
-The [data-integrity/runtime implementation plan](../superpowers/plans/2026-09-07-data-integrity-runtime-implementation.md)
-and [Phase 6 validation and recovery evidence](DATA-INTEGRITY-VALIDATION.md)
+The [data-integrity/runtime implementation plan](../../history/data-integrity/2026-09-07-data-integrity-runtime-implementation-plan.md)
+and [Phase 6 validation and recovery evidence](../validation/data-integrity-phase6-validation.md)
 distinguish implemented source behavior from verified release gates. The latter
 records command results, fixture sizes, migration compatibility, recovery steps,
 and the remaining shared-storage and performance validation.

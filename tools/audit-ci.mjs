@@ -34,7 +34,14 @@ async function runNpmAudit() {
     const commandArgs = npmExecPath
       ? [npmExecPath, ...npmAuditArgs]
       : npmAuditArgs;
+    const childEnv = { ...process.env };
+    // npm propagates its package allowScripts lifecycle setting to child
+    // processes. A nested read-only audit must not inherit that install-only
+    // option, which npm rejects in project-scoped audit invocations.
+    delete childEnv.npm_config_allow_scripts;
+    delete childEnv.npm_config_ignore_scripts;
     const child = spawn(npmCommand, commandArgs, {
+      env: childEnv,
       stdio: ["ignore", "pipe", "pipe"],
       windowsHide: true,
     });

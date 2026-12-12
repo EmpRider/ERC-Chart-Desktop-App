@@ -3,7 +3,10 @@ import os from "node:os";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { extractFile } from "@electron/asar";
-import { runIndependentElectronProcesses } from "../electron-smoke-process.mjs";
+import {
+  createElectronChildEnvironment,
+  runIndependentElectronProcesses,
+} from "../electron-smoke-process.mjs";
 import {
   applicationVersion,
   assertPackagedVersion,
@@ -159,10 +162,7 @@ export async function runInstallerSmoke({
         executable: executablePath,
         args: packagedElectronArguments(profile),
         cwd: installationRoot,
-        env: {
-          ...environment,
-          ELECTRON_DISABLE_SECURITY_WARNINGS: "true",
-        },
+        env: createElectronChildEnvironment(environment),
         timeoutMs: 30_000,
         readyMarker: "ERC_CHART_SMOKE_READY",
       })),
