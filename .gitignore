@@ -35,6 +35,26 @@ Thumbs.db
 .audit-log.txt
 bash.exe.stackdump
 
-# Local runtime secrets and artifacts
-.env.local
-.env.*.local
+# BMAD installed runtime and generated manifests
+/_bmad/config.toml
+/_bmad/config.user.toml
+/_bmad/_config/
+/_bmad/bmm/
+/_bmad/core/
+/_bmad/scripts/
+/_bmad/tea/
+/_bmad/custom/.gitignore
+/_bmad/custom/config.toml
+/_bmad/custom/config.user.toml
+/_bmad/render/.gitignore
+
+# Local AI agent state (memory, databases, telemetry, sessions, and keys)
+/.agentic-qe/
+/.claude-flow/
+/.omc/
+/.swarm/
+
+# Local backups and scratch files
+/.mcp.json.*.bak
+/.tmp-added*.txt
+/agentdb.db*
