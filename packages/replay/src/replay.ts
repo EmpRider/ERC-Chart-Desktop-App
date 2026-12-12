@@ -1,7 +1,13 @@
-import type { Candle, InstrumentId, Tick, TimeframeId } from "@erc-chart/contracts";
+import type {
+  Candle,
+  InstrumentId,
+  Tick,
+  TimeframeId,
+} from "@erc-chart/contracts";
 
 export type ReplayState = "idle" | "playing" | "paused" | "stopped";
-export type ReplayEventKind = "candle" | "tick" | "clock-tick" | "state-change" | "ended";
+export type ReplayEventKind =
+  "candle" | "tick" | "clock-tick" | "state-change" | "ended";
 
 export interface ReplayTick {
   readonly timestampMs: number;
@@ -65,13 +71,25 @@ function requireSpeed(value: unknown): number {
   return value;
 }
 
-function validateCandle(candle: Candle, instrumentId: string, timeframeId: string): void {
-  if (candle.instrumentId !== instrumentId || candle.timeframeId !== timeframeId)
-    throw new RangeError("Candle identity does not match replay configuration.");
+function validateCandle(
+  candle: Candle,
+  instrumentId: string,
+  timeframeId: string,
+): void {
+  if (
+    candle.instrumentId !== instrumentId ||
+    candle.timeframeId !== timeframeId
+  )
+    throw new RangeError(
+      "Candle identity does not match replay configuration.",
+    );
   if (!Number.isSafeInteger(candle.openTimeMs) || candle.openTimeMs < 0)
-    throw new RangeError("Candle openTimeMs must be a non-negative safe integer.");
+    throw new RangeError(
+      "Candle openTimeMs must be a non-negative safe integer.",
+    );
   for (const value of [candle.open, candle.high, candle.low, candle.close]) {
-    if (!Number.isFinite(value)) throw new RangeError("Candle prices must be finite.");
+    if (!Number.isFinite(value))
+      throw new RangeError("Candle prices must be finite.");
   }
   if (candle.high < candle.low)
     throw new RangeError("Candle high must be greater than or equal to low.");
@@ -81,8 +99,11 @@ function validateTick(tick: Tick, instrumentId: string): ReplayTick {
   if (tick.instrumentId !== instrumentId)
     throw new RangeError("Tick identity does not match replay configuration.");
   if (!Number.isSafeInteger(tick.timestampMs) || tick.timestampMs < 0)
-    throw new RangeError("Tick timestampMs must be a non-negative safe integer.");
-  if (!Number.isFinite(tick.price)) throw new RangeError("Tick price must be finite.");
+    throw new RangeError(
+      "Tick timestampMs must be a non-negative safe integer.",
+    );
+  if (!Number.isFinite(tick.price))
+    throw new RangeError("Tick price must be finite.");
   return Object.freeze({ timestampMs: tick.timestampMs, price: tick.price });
 }
 
@@ -99,7 +120,11 @@ function buildTimeline(
   }
   for (const tick of ticks) {
     const normalized = validateTick(tick, instrumentId);
-    entries.push({ kind: "tick", atMs: normalized.timestampMs, tick: normalized });
+    entries.push({
+      kind: "tick",
+      atMs: normalized.timestampMs,
+      tick: normalized,
+    });
   }
   entries.sort((left, right) => {
     if (left.atMs !== right.atMs) return left.atMs - right.atMs;
@@ -112,12 +137,20 @@ export function createReplayClock(config: ReplayConfig): ReplayClock {
   const sessionId = requireString(config.sessionId, "sessionId");
   const instrumentId = requireString(config.instrumentId, "instrumentId");
   const timeframeId = requireString(config.timeframeId, "timeframeId");
-  const timeframeSeconds = requirePositiveInteger(config.timeframeSeconds, "timeframeSeconds");
+  const timeframeSeconds = requirePositiveInteger(
+    config.timeframeSeconds,
+    "timeframeSeconds",
+  );
   void timeframeSeconds;
   let speed = config.speed === undefined ? 1 : requireSpeed(config.speed);
   const loop = config.loop === true;
   const now = config.now ?? (() => Date.now());
-  const timeline = buildTimeline(config.candles, config.ticks ?? [], instrumentId, timeframeId);
+  const timeline = buildTimeline(
+    config.candles,
+    config.ticks ?? [],
+    instrumentId,
+    timeframeId,
+  );
   const totalEvents = timeline.length;
   let cursor = config.startCursor === undefined ? 0 : config.startCursor;
   let state: ReplayState = "idle";
@@ -136,14 +169,18 @@ export function createReplayClock(config: ReplayConfig): ReplayClock {
       atMs: now(),
       cursor,
       speed,
-      ...(entry === undefined ? {} : entry.kind === "candle" ? { candle: entry.candle } : { tick: entry.tick }),
+      ...(entry === undefined
+        ? {}
+        : entry.kind === "candle"
+          ? { candle: entry.candle }
+          : { tick: entry.tick }),
     });
     sequence += 1;
     for (const listener of [...listeners]) listener(event);
   }
 
   function advanceOne(): boolean {
-    if (totalEvents === 0) return false;
+    if (totalEvents === 0 || state === "stopped") return false;
     const entry = timeline[cursor];
     if (entry === undefined) return false;
     emit(entry.kind, entry);
@@ -155,7 +192,6 @@ export function createReplayClock(config: ReplayConfig): ReplayClock {
         state = "stopped";
         endedAtMs = now();
         emit("ended");
-        return false;
       }
     }
     return true;
@@ -163,11 +199,14 @@ export function createReplayClock(config: ReplayConfig): ReplayClock {
 
   function scheduleNext(): void {
     if (timer !== undefined) clearTimeout(timer);
-    timer = setTimeout(() => {
-      timer = undefined;
-      if (state !== "playing") return;
-      if (advanceOne()) scheduleNext();
-    }, Math.max(0, Math.floor(1000 / speed)));
+    timer = setTimeout(
+      () => {
+        timer = undefined;
+        if (state !== "playing") return;
+        if (advanceOne() && state === "playing") scheduleNext();
+      },
+      Math.max(0, Math.floor(1000 / speed)),
+    );
   }
 
   function start(): void {
@@ -179,7 +218,7 @@ export function createReplayClock(config: ReplayConfig): ReplayClock {
   }
 
   function pause(): void {
-    if (state !== "playing") return;
+    if (state === "paused" || state === "stopped") return;
     state = "paused";
     if (timer !== undefined) clearTimeout(timer);
     timer = undefined;
@@ -198,6 +237,8 @@ export function createReplayClock(config: ReplayConfig): ReplayClock {
   function step(count = 1): number {
     if (!Number.isSafeInteger(count) || count < 1)
       throw new RangeError("step count must be a positive integer.");
+    if (state === "stopped") return 0;
+    if (state === "playing") pause();
     let advanced = 0;
     for (let index = 0; index < count; index += 1) {
       if (!advanceOne()) break;

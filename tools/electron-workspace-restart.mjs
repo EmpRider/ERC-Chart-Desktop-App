@@ -4,6 +4,7 @@ import path from "node:path";
 import electronPath from "electron";
 import {
   createElectronArguments,
+  createElectronChildEnvironment,
   runElectronProcess,
 } from "./electron-smoke-process.mjs";
 
@@ -17,10 +18,7 @@ const run = async (smokeArgument, readyMarker) =>
     executable: electronPath,
     args: createElectronArguments({ userDataPath, entryPath, smokeArgument }),
     cwd: root,
-    env: {
-      ...process.env,
-      ELECTRON_DISABLE_SECURITY_WARNINGS: "true",
-    },
+    env: createElectronChildEnvironment(),
     timeoutMs: 15_000,
     readyMarker,
   });

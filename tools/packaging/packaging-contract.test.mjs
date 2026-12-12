@@ -11,6 +11,7 @@ import {
   assertPackagedVersion,
   checksumLine,
   composeReleaseNotes,
+  electronVersion,
   installedExecutablePath,
   installerArtifactName,
   isReleaseAssetNameConflict,
@@ -93,6 +94,8 @@ test("requires a release version to advance beyond all published versions", () =
 });
 
 test("configures one unsigned per-user x64 NSIS installer without updates", () => {
+  assert.equal(builderConfiguration.electronVersion, electronVersion);
+  assert.equal(electronVersion, "44.12.2");
   assert.equal(builderConfiguration.productName, "ERC Chart");
   assert.equal(builderConfiguration.win.target[0].target, "nsis");
   assert.deepEqual(builderConfiguration.win.target[0].arch, ["x64"]);

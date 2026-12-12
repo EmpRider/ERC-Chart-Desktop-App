@@ -1,7 +1,10 @@
 import path from "node:path";
 import electronPath from "electron";
 
-import { runElectronProcess } from "./electron-smoke-process.mjs";
+import {
+  createElectronChildEnvironment,
+  runElectronProcess,
+} from "./electron-smoke-process.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const entryPath = path.join(
@@ -14,10 +17,7 @@ await runElectronProcess({
   executable: electronPath,
   args: [entryPath],
   cwd: root,
-  env: {
-    ...process.env,
-    ELECTRON_DISABLE_SECURITY_WARNINGS: "true",
-  },
+  env: createElectronChildEnvironment(),
   timeoutMs: 15_000,
   readyMarker: "ERC_CHART_INDICATOR_WORKER_SMOKE_READY",
 });

@@ -1,11 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {
-  createReplayClock,
-  runBacktest,
-  runBacktestFromEvents,
-  roundTripBacktestResult,
-} from "../dist/index.js";
+import { createReplayClock } from "../dist/index.js";
 
 function candle(openTimeMs, open, close, volume) {
   return Object.freeze({
@@ -45,19 +40,22 @@ test("replay clock emits deterministic byte-stable event ordering", () => {
     });
     const events = [];
     clock.onEvent((event) => events.push(event));
-    clock.step(5);
-    return events.map((event) => JSON.stringify({
-      kind: event.kind,
-      sequence: event.sequence,
-      cursor: event.cursor,
-      candle: event.candle,
-    }));
+    assert.equal(clock.step(5), 5);
+    return events.map((event) =>
+      JSON.stringify({
+        kind: event.kind,
+        sequence: event.sequence,
+        cursor: event.cursor,
+        candle: event.candle,
+      }),
+    );
   };
   const first = collect();
   const second = collect();
   assert.deepEqual(first, second);
-  assert.equal(first.length, 5);
+  assert.equal(first.length, 6);
   assert.equal(JSON.parse(first[0]).kind, "candle");
+  assert.equal(JSON.parse(first.at(-1)).kind, "ended");
 });
 
 test("replay clock pause/step/seek/speed control", () => {
@@ -83,20 +81,28 @@ test("replay clock pause/step/seek/speed control", () => {
 });
 
 test("replay clock rejects invalid input at boundary", () => {
-  assert.throws(() => createReplayClock({
-    sessionId: "",
-    instrumentId: "BTCUSD",
-    timeframeId: "1m",
-    timeframeSeconds: 60,
-    candles: [],
-  }), RangeError);
-  assert.throws(() => createReplayClock({
-    sessionId: "s",
-    instrumentId: "BTCUSD",
-    timeframeId: "1m",
-    timeframeSeconds: 0,
-    candles: [],
-  }), RangeError);
+  assert.throws(
+    () =>
+      createReplayClock({
+        sessionId: "",
+        instrumentId: "BTCUSD",
+        timeframeId: "1m",
+        timeframeSeconds: 60,
+        candles: [],
+      }),
+    RangeError,
+  );
+  assert.throws(
+    () =>
+      createReplayClock({
+        sessionId: "s",
+        instrumentId: "BTCUSD",
+        timeframeId: "1m",
+        timeframeSeconds: 0,
+        candles: [],
+      }),
+    RangeError,
+  );
   const clock = createReplayClock({
     sessionId: "s",
     instrumentId: "BTCUSD",

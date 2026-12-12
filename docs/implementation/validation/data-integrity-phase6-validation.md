@@ -1,5 +1,7 @@
 # Data Integrity and Runtime: Phase 6 Validation
 
+> Historical validation record dated 2026-09-08. It reports the automated engineering work for the requested Phase 6 scope as closed, while Phase 6 remained open for operator checks (shared default profile, concurrent multi-instance save/restore, keyboard/screen-reader checks, and symlink tests on a permitted Windows host). Installer audit/package/smoke/checksum, whole-application performance acceptance, production signing, minimum hardware, provider approval, and final cache policy remained separate release/owner gates. These results were not rerun during this documentation migration.
+
 Date: 2026-09-08. Source: `0.3.6` plus the existing uncommitted implementation.
 Base commit: `2e4a0f4fdeb6c110838a4748141bfd795d784f76`.
 
@@ -13,7 +15,7 @@ preceding full-unit result remain historical evidence, not new runs. See
 manual operator gates. Installer/provider approval and final hardware performance
 acceptance remain separate release gates.
 
-The [implementation plan](../superpowers/plans/2026-09-07-data-integrity-runtime-implementation.md)
+The [implementation plan](../../history/data-integrity/2026-09-07-data-integrity-runtime-implementation-plan.md)
 defines the requirements. Phases 1–5 and **56/56** focused Phase 5 tests were
 reported complete at handoff; that count is historical, not a result from this
 validation. Existing dirty changes were preserved. No reset, stash, commit,
@@ -636,3 +638,13 @@ agreement for historical corrections and coalesced live updates. Utility-owned
 expiry reclaims abandoned upstream request capacity while the utility stays alive,
 and late subscription completion is released exactly once. No automated blocker
 remains in this scope. Phase 6 stays open only for the operator checks above.
+
+## Verification addendum — 2026-12-12
+
+The former `scaffold-performance.mjs` placeholder was retired. The root
+`test:performance` command now runs the synthetic workload benchmarks and then
+builds and exercises the native Electron data-utility/renderer lifecycle and
+desktop startup smoke paths. Both Electron smoke stages report elapsed time and
+must complete within their existing 15,000 ms timeout. This verifies runtime
+readiness; it does not replace the approved-minimum-PC performance workload in
+the architecture release criteria.

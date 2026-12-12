@@ -9,9 +9,9 @@ program at the end of this document is also in scope: **all safe, user-visible
 Signal features are to be accounted for and migrated**, not only the current
 backtesting examples. The detailed task IDs, acceptance evidence, library
 decisions and dependency waves live in
-[`COMPLETE-TRADING-PLATFORM-BACKLOG.md`](COMPLETE-TRADING-PLATFORM-BACKLOG.md).
+[`COMPLETE-TRADING-PLATFORM-BACKLOG.md`](complete-trading-platform-backlog.md).
 The feature-by-feature source mapping lives in
-[`REFERENCE-FEATURE-CATALOG.md`](REFERENCE-FEATURE-CATALOG.md).
+[`REFERENCE-FEATURE-CATALOG.md`](../product/reference-feature-catalog.md).
 
 Signal is the behavioral reference, not the implementation architecture.
 Retain ERC-Chart's Electron/TypeScript boundaries, canonical Data Service,

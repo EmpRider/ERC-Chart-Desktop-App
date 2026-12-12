@@ -19,7 +19,9 @@ export interface SignalPublication {
   readonly sources?: readonly IndicatorRuntimeSignalSource[];
 }
 
-export function isSignalPublication(value: unknown): value is SignalPublication {
+export function isSignalPublication(
+  value: unknown,
+): value is SignalPublication {
   if (!isRecord(value)) return false;
   return (
     value.signalContractVersion === signalContractVersion &&
@@ -119,7 +121,10 @@ export class SignalRouter {
     this.options = { ...DEFAULTS, ...options };
   }
 
-  publish(signal: unknown): { readonly accepted: boolean; readonly reason?: string } {
+  publish(signal: unknown): {
+    readonly accepted: boolean;
+    readonly reason?: string;
+  } {
     if (this.closed) return { accepted: false, reason: "router closed" };
     if (!isSignalPublication(signal))
       return { accepted: false, reason: "invalid signal publication" };
@@ -195,7 +200,9 @@ export class SignalRouter {
 
   /** Resolve once all consumer queues have drained (test/diagnostic helper). */
   async whenIdle(): Promise<void> {
-    while ([...this.consumers.values()].some((c) => c.running || c.queue.length > 0))
+    while (
+      [...this.consumers.values()].some((c) => c.running || c.queue.length > 0)
+    )
       await new Promise((resolve) => setTimeout(resolve, 1));
   }
 
@@ -214,7 +221,8 @@ export class SignalRouter {
       while (consumer.queue.length > 0 && !this.closed) {
         const signal = consumer.queue[0];
         if (signal === undefined) break;
-        const wait = consumer.lastDeliveredAtMs + consumer.cooldownMs - Date.now();
+        const wait =
+          consumer.lastDeliveredAtMs + consumer.cooldownMs - Date.now();
         if (wait > 0) await delay(wait);
         let attempts = 0;
         for (;;) {
@@ -257,7 +265,13 @@ export class SignalRouter {
     outcome: SignalAuditEntry["outcome"],
     attempts: number,
   ): void {
-    this.audit.push({ signalId, consumerId, outcome, attempts, atMs: Date.now() });
+    this.audit.push({
+      signalId,
+      consumerId,
+      outcome,
+      attempts,
+      atMs: Date.now(),
+    });
     while (this.audit.length > this.options.auditRetention) this.audit.shift();
   }
 }
@@ -279,7 +293,9 @@ export function toSignalPublication(
     timeframeId: identity.timeframeId,
     occurredAtMs: signal.occurredAtMs,
     direction: signal.direction,
-    ...(signal.confidence === undefined ? {} : { confidence: signal.confidence }),
+    ...(signal.confidence === undefined
+      ? {}
+      : { confidence: signal.confidence }),
     finalized: signal.finalized,
     ...(signal.sources === undefined ? {} : { sources: signal.sources }),
   };
@@ -338,7 +354,8 @@ function isSignalSource(value: unknown): value is IndicatorRuntimeSignalSource {
   if (!isRecord(value)) return false;
   const provenance = value.provenance;
   return (
-    (value.providerProfileId === undefined || isText(value.providerProfileId)) &&
+    (value.providerProfileId === undefined ||
+      isText(value.providerProfileId)) &&
     (value.instrumentId === undefined || isText(value.instrumentId)) &&
     isText(value.timeframeId, 64) &&
     isText(value.activeTimeframeId, 64) &&
@@ -347,6 +364,7 @@ function isSignalSource(value: unknown): value is IndicatorRuntimeSignalSource {
     isSafeTime(value.revision) &&
     isRecord(provenance) &&
     ((provenance.kind === "market" && provenance.candleType === "standard") ||
-      (provenance.kind === "synthetic" && provenance.candleType === "heikin-ashi"))
+      (provenance.kind === "synthetic" &&
+        provenance.candleType === "heikin-ashi"))
   );
 }

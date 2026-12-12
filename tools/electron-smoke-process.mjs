@@ -34,6 +34,13 @@ export function createElectronArguments({
   ];
 }
 
+export function createElectronChildEnvironment(environment = process.env) {
+  const childEnvironment = { ...environment };
+  delete childEnvironment.ELECTRON_RUN_AS_NODE;
+  childEnvironment.ELECTRON_DISABLE_SECURITY_WARNINGS = "true";
+  return childEnvironment;
+}
+
 export async function runIndependentElectronProcesses({
   processes,
   runProcess = runElectronProcess,

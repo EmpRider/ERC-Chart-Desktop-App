@@ -55,6 +55,8 @@
       "packages/provider-sdk"
     ],
     "packages/provider-sdk": ["packages/contracts"],
+    "packages/replay": ["packages/contracts"],
+    "packages/risk-engine": ["packages/contracts"],
     "packages/renderer": [
       "packages/contracts",
       "packages/provider-sdk",

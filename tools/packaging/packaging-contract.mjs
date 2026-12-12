@@ -4,6 +4,10 @@ import applicationManifest from "../../package.json" with { type: "json" };
 export const applicationVersion = validateReleaseVersion(
   applicationManifest.version,
 );
+export const electronVersion = applicationManifest.devDependencies?.electron;
+if (!/^\d+\.\d+\.\d+$/.test(electronVersion ?? "")) {
+  throw new Error("The root package must pin an exact Electron version.");
+}
 export const productName = "ERC Chart";
 export const packageIdentityName = validateInstallationDirectoryName(
   applicationManifest.name,

@@ -1,5 +1,7 @@
 # ERC-chart Pre-Development Readiness Record
 
+> Historical approval record dated 2026-07-31. This supersedes the original specification's draft review label for starting implementation, but it does not close technical spikes expressly deferred to later milestones. Consult current split requirements, architecture, and release gates before using this as implementation approval.
+
 ## Decision
 
 **Status:** Ready only after all conditions in [Start condition](#start-condition) are complete.

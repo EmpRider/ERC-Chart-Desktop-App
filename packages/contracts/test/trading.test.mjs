@@ -49,8 +49,14 @@ test("accepts a well-formed versioned trade intent", () => {
   assert.equal(isTradeIntent({ ...intent, contractVersion: 2 }), false);
   assert.equal(isTradeIntent({ ...intent, quantity: 0 }), false);
   assert.equal(isTradeIntent({ ...intent, side: "hold" }), false);
-  assert.equal(isTradeIntent({ ...intent, price: undefined, type: "limit" }), false);
-  assert.equal(isTradeIntent({ ...intent, type: "market", price: undefined }), true);
+  assert.equal(
+    isTradeIntent({ ...intent, price: undefined, type: "limit" }),
+    false,
+  );
+  assert.equal(
+    isTradeIntent({ ...intent, type: "market", price: undefined }),
+    true,
+  );
 });
 
 test("accepts order only when fill quantities reconcile", () => {
@@ -174,14 +180,26 @@ test("order lifecycle rejects invalid transitions and accepts idempotent duplica
   });
 
   // valid advance
-  assert.equal(validateOrderTransition("new", "partially-filled").accepted, true);
-  assert.equal(validateOrderTransition("partially-filled", "filled").accepted, true);
+  assert.equal(
+    validateOrderTransition("new", "partially-filled").accepted,
+    true,
+  );
+  assert.equal(
+    validateOrderTransition("partially-filled", "filled").accepted,
+    true,
+  );
 
   // invalid regressions rejected (late reports)
-  assert.equal(validateOrderTransition("filled", "partially-filled").accepted, false);
+  assert.equal(
+    validateOrderTransition("filled", "partially-filled").accepted,
+    false,
+  );
   assert.equal(validateOrderTransition("canceled", "new").accepted, false);
 
   // reconciliation escape hatch from unknown
   assert.equal(validateOrderTransition("unknown", "new").accepted, true);
-  assert.equal(validateOrderTransition("reconciliation-needed", "new").accepted, true);
+  assert.equal(
+    validateOrderTransition("reconciliation-needed", "new").accepted,
+    true,
+  );
 });

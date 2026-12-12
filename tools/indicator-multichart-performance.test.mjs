@@ -37,4 +37,9 @@ test("multi-chart performance gate exercises production chart and worker orchest
     /node:worker_threads/,
     "ECDD-229 must execute the production worker entry through isolated worker instances",
   );
+  assert.match(
+    benchmark,
+    /const historyBarsPerChart = 100_000;/,
+    "the four-chart benchmark must load 100,000 candles in each chart instance",
+  );
 });

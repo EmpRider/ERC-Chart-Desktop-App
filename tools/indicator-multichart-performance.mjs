@@ -19,7 +19,8 @@ import { createBrowserIndicatorRuntime } from "../packages/renderer/dist/indicat
 // browser-runtime supervisor, worker-entry transport and compiled SDK v2 package
 // across four independent chart objects. It is not a renderer FPS/provider gate.
 const chartCount = 4;
-const historyBarsPerChart = 25_000;
+const historyBarsPerChart = 100_000;
+const initialHistoryBarsPerChart = historyBarsPerChart - 1;
 const buildingRounds = 250;
 const historyBudgetMs = 60_000;
 const buildingSweepBudgetMs = 5_000;
@@ -180,7 +181,7 @@ try {
       chartIndex,
       ...owned,
       runtimeId,
-      data: Array.from({ length: historyBarsPerChart }, (_, index) =>
+      data: Array.from({ length: initialHistoryBarsPerChart }, (_, index) =>
         kline(chartIndex, index),
       ),
       rows: undefined,
@@ -204,7 +205,7 @@ try {
       maximumHistoryMs,
       performance.now() - chartHistoryStarted,
     );
-    assert.equal(chart.rows.length, historyBarsPerChart);
+    assert.equal(chart.rows.length, initialHistoryBarsPerChart);
   }
   const historyElapsedMs = performance.now() - historyStarted;
   assert.equal(createdWorkers.length, chartCount);
@@ -220,9 +221,9 @@ try {
   const stableRows = charts.map(({ rows }) => rows);
   for (let warmup = 0; warmup < 20; warmup += 1) {
     for (const chart of charts) {
-      chart.data[historyBarsPerChart - 1] = kline(
+      chart.data[initialHistoryBarsPerChart - 1] = kline(
         chart.chartIndex,
-        historyBarsPerChart - 1,
+        initialHistoryBarsPerChart - 1,
         20 + warmup / 100 + chart.chartIndex / 1_000,
       );
       chart.rows = await template.calc(chart.data, {
@@ -238,9 +239,9 @@ try {
   for (let round = 0; round < buildingRounds; round += 1) {
     const sweepStarted = performance.now();
     for (const chart of charts) {
-      chart.data[historyBarsPerChart - 1] = kline(
+      chart.data[initialHistoryBarsPerChart - 1] = kline(
         chart.chartIndex,
-        historyBarsPerChart - 1,
+        initialHistoryBarsPerChart - 1,
         30 + (round % 100) / 100 + chart.chartIndex / 1_000,
       );
       const updateStarted = performance.now();
@@ -275,18 +276,19 @@ try {
   let maximumFinalizedMs = 0;
   const finalizedStarted = performance.now();
   for (const chart of charts) {
-    chart.data[historyBarsPerChart - 1] = kline(
+    chart.data[initialHistoryBarsPerChart - 1] = kline(
       chart.chartIndex,
-      historyBarsPerChart - 1,
+      initialHistoryBarsPerChart - 1,
       40 + chart.chartIndex / 1_000,
     );
     chart.data.push(
       kline(
         chart.chartIndex,
-        historyBarsPerChart,
+        initialHistoryBarsPerChart,
         41 + chart.chartIndex / 1_000,
       ),
     );
+    assert.equal(chart.data.length, historyBarsPerChart);
     const updateStarted = performance.now();
     chart.rows = await template.calc(chart.data, {
       id: chart.runtimeId,
@@ -296,7 +298,7 @@ try {
       maximumFinalizedMs,
       performance.now() - updateStarted,
     );
-    assert.equal(chart.rows.length, historyBarsPerChart + 1);
+    assert.equal(chart.rows.length, historyBarsPerChart);
   }
   const finalizedElapsedMs = performance.now() - finalizedStarted;
   assert.ok(
@@ -314,6 +316,7 @@ try {
       chartCount,
       workerCount: createdWorkers.length,
       historyBarsPerChart,
+      initialHistoryBarsPerChart,
       aggregateHistoryBars: chartCount * historyBarsPerChart,
       historyElapsedMs,
       maximumHistoryMs,

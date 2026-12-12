@@ -4,9 +4,22 @@ import { PassThrough } from "node:stream";
 import test from "node:test";
 import {
   createElectronArguments,
+  createElectronChildEnvironment,
   runIndependentElectronProcesses,
   runElectronProcess,
 } from "./electron-smoke-process.mjs";
+
+test("starts native Electron instead of inheriting Node-only mode", () => {
+  const environment = createElectronChildEnvironment({
+    ELECTRON_RUN_AS_NODE: "1",
+    ELECTRON_DISABLE_SECURITY_WARNINGS: "false",
+    FIXTURE_SETTING: "preserved",
+  });
+
+  assert.equal(environment.ELECTRON_RUN_AS_NODE, undefined);
+  assert.equal(environment.ELECTRON_DISABLE_SECURITY_WARNINGS, "true");
+  assert.equal(environment.FIXTURE_SETTING, "preserved");
+});
 
 test("keeps the Chromium sandbox enabled for smoke runs", () => {
   assert.deepEqual(

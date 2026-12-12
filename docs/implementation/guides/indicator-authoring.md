@@ -514,8 +514,8 @@ npm run audit:ci
 npm run version:check
 ```
 
-See `docs/development/INDICATOR-PERFORMANCE-ASSESSMENT.md` for the measured
-performance/resource workloads.
+See `docs/implementation/validation/indicator-sdk-v2-status-and-evidence.md` for the historical
+performance and resource-assessment evidence.
 
 ## Public authoring boundary
 

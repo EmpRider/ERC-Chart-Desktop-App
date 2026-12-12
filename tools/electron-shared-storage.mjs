@@ -4,7 +4,10 @@ import os from "node:os";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import electron from "electron";
-import { runElectronProcess } from "./electron-smoke-process.mjs";
+import {
+  createElectronChildEnvironment,
+  runElectronProcess,
+} from "./electron-smoke-process.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const marker = "ERC_CHART_SHARED_STORAGE_READY";
@@ -115,7 +118,7 @@ if (process.versions.electron !== undefined) {
       `--phase6-mode=${mode}`,
     ],
     cwd: root,
-    env: process.env,
+    env: createElectronChildEnvironment(),
     timeoutMs: 25_000,
     readyMarker: marker,
   });

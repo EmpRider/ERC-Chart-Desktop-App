@@ -8,7 +8,10 @@ export interface PersistedReplayDocument {
   readonly payload: unknown;
 }
 
-export function serializeReplayDocument(kind: "replay" | "backtest", payload: unknown): string {
+export function serializeReplayDocument(
+  kind: "replay" | "backtest",
+  payload: unknown,
+): string {
   const document: PersistedReplayDocument = Object.freeze({
     schemaVersion,
     kind,
@@ -21,7 +24,9 @@ export function serializeBacktestResult(result: BacktestResult): string {
   return serializeReplayDocument("backtest", result);
 }
 
-export function parsePersistedDocument(serialized: string): PersistedReplayDocument {
+export function parsePersistedDocument(
+  serialized: string,
+): PersistedReplayDocument {
   let value: unknown;
   try {
     value = JSON.parse(serialized);
@@ -49,6 +54,8 @@ export function parseBacktestResult(serialized: string): BacktestResult {
   return document.payload as BacktestResult;
 }
 
-export function roundTripBacktestResult(result: BacktestResult): BacktestResult {
+export function roundTripBacktestResult(
+  result: BacktestResult,
+): BacktestResult {
   return parseBacktestResult(serializeBacktestResult(result));
 }

@@ -14,7 +14,7 @@ handoff; that historical count is not a new run. September 8 passed 96 affected
 regressions, 80 integration tests, typecheck, lint and four root Electron smokes.
 The preceding full unit result (488 passed, 2 permission-skipped of 490) was
 retained, not rerun for documentation. See the
-[Phase 6 evidence and recovery record](../../development/DATA-INTEGRITY-VALIDATION.md)
+[Phase 6 evidence and recovery record](../../implementation/validation/data-integrity-phase6-validation.md)
 for exact commands, migration/crash regressions and operator instructions.
 The two remaining automated Phase 6 review gaps now have fresh focused evidence:
 the production shell preserves canonical generation/revision metadata through its
@@ -45,14 +45,14 @@ claims about the current implementation.
 
 ### Authority
 
-Read [architecture documentation precedence](../../architecture/v1/README.md#decision-authority) first. Explicit requirements and accepted decisions outrank illustrative contract examples and reference-project behavior.
+Read [architecture documentation precedence](../../architecture/README.md#decision-authority) first. Explicit requirements and accepted decisions outrank illustrative contract examples and reference-project behavior.
 
-- [Architecture Decisions](../../architecture/v1/ARCHITECTURE-DECISIONS.md), lines 50–72, 119–135, 157–191, 193–251, 277–312: process boundaries, WAL, independent instances, provider alignment, resource limits, cache-not-offline, and the accepted klinecharts replacement.
-- [Contract Baseline](../../architecture/v1/CONTRACT-BASELINE-v1.md), lines 16–72 and 92–106: package dependencies, sole mutable state owners, SDK boundaries. `contracts` must not import `provider-sdk` or `storage` just to simplify a new transport.
-- [Pre-development readiness](../../architecture/v1/PRE-DEVELOPMENT-READINESS.md), lines 5–45 and 48–81: architecture approval addendum and milestone gates. ADR-003 and ADR-006 still literally say “Proposed”; the readiness/baseline record makes their process/storage design the implementation baseline. Do not silently relabel every historical ADR “Accepted.”
-- [Architecture specification](../../architecture/v1/ERC-chart-Architecture-Specification-v1.md), lines 200–218, 292–340, 373–449, 704–729: provisional performance gates, data utility ownership, canonical history/live flow, alignment and per-instance session copies.
-- [Implementation backlog](../../architecture/v1/IMPLEMENTATION-BACKLOG.md), lines 114–145: cache, native/derived history, canonical revision and subscription-sharing acceptance. Later epic completion is not inferred from package version.
-- [SDK implementation decisions](../../architecture/v1/SDK-IMPLEMENTATION-DECISIONS.md) and [provider SDK decisions](../../architecture/v1/PROVIDER-SDK-IMPLEMENTATION-DECISIONS.md): preserve canonical data sharing and adapter-owned protocol/paging; do not move generic aggregation into Binomo.
+- [Architecture Decisions](../../architecture/decisions.md), lines 50–72, 119–135, 157–191, 193–251, 277–312: process boundaries, WAL, independent instances, provider alignment, resource limits, cache-not-offline, and the accepted klinecharts replacement.
+- [Contract Baseline](../../architecture/contracts/contract-baseline-v1.md), lines 16–72 and 92–106: package dependencies, sole mutable state owners, SDK boundaries. `contracts` must not import `provider-sdk` or `storage` just to simplify a new transport.
+- [Pre-development readiness](../architecture/2026-07-31-pre-development-readiness-record.md), lines 5–45 and 48–81: architecture approval addendum and milestone gates. ADR-003 and ADR-006 still literally say “Proposed”; the readiness/baseline record makes their process/storage design the implementation baseline. Do not silently relabel every historical ADR “Accepted.”
+- [Architecture specification](../architecture/2026-07-30-mvp-architecture-specification-original.md), lines 200–218, 292–340, 373–449, 704–729: provisional performance gates, data utility ownership, canonical history/live flow, alignment and per-instance session copies.
+- [Implementation backlog](../../roadmap/mvp-implementation-backlog.md), lines 114–145: cache, native/derived history, canonical revision and subscription-sharing acceptance. Later epic completion is not inferred from package version.
+- [SDK implementation decisions](../../architecture/indicator-sdk-design.md) and [provider SDK decisions](../../architecture/provider-sdk-design.md): preserve canonical data sharing and adapter-owned protocol/paging; do not move generic aggregation into Binomo.
 
 ### Revalidation performed
 

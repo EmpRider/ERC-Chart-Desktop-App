@@ -1,5 +1,7 @@
 # ERC-chart Architecture Documentation
 
+> Historical index snapshot dated 2026-12-08. Its draft-status label is superseded by the 2026-07-31 readiness record for the decision to begin implementation. The live [architecture index](../../architecture/README.md) is maintained separately.
+
 Version: 1.0 draft
 Date: 2026-12-08
 Status: Architecture baseline and full Signal-to-ERC-Chart migration planning
@@ -10,26 +12,26 @@ The SDK implementation decision set introduced here is maintained under Jira Epi
 
 ## Review order
 
-1. [ERC-chart Architecture Specification](ERC-chart-Architecture-Specification-v1.md)
-2. [Architecture Decisions](ARCHITECTURE-DECISIONS.md)
-3. [SDK Implementation Decisions](SDK-IMPLEMENTATION-DECISIONS.md)
-4. [Provider SDK Implementation Decisions](PROVIDER-SDK-IMPLEMENTATION-DECISIONS.md)
-5. [Reference Feature Catalogue](REFERENCE-FEATURE-CATALOG.md)
-6. [Implementation Backlog](IMPLEMENTATION-BACKLOG.md)
-7. [Complete Trading Platform Backlog](COMPLETE-TRADING-PLATFORM-BACKLOG.md)
+1. [ERC-chart Architecture Specification](2026-07-30-mvp-architecture-specification-original.md)
+2. [Architecture Decisions](../../architecture/decisions.md)
+3. [SDK Implementation Decisions](../../architecture/indicator-sdk-design.md)
+4. [Provider SDK Implementation Decisions](../../architecture/provider-sdk-design.md)
+5. [Reference Feature Catalogue](../../product/reference-feature-catalog.md)
+6. [Implementation Backlog](../../roadmap/mvp-implementation-backlog.md)
+7. [Complete Trading Platform Backlog](../../roadmap/complete-trading-platform-backlog.md)
 8. Contract definitions in `contracts/`
 
 ## Package contents
 
 | File                                         | Purpose                                                                                                                                                                                                                                             |
 | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ERC-chart-Architecture-Specification-v1.md` | MVP scope, quality attributes, component/process design, data flow, storage, security, testing, and acceptance criteria                                                                                                                             |
-| `ARCHITECTURE-DECISIONS.md`                  | Accepted and proposed architecture decision records                                                                                                                                                                                                 |
-| `SDK-IMPLEMENTATION-DECISIONS.md`            | Detailed SDK/runtime decisions for clean `ta.*` authoring APIs, hidden data plumbing, incremental/MTF dependencies, dynamic provider/indicator configuration, and klinecharts settings synchronization                                              |
-| `PROVIDER-SDK-IMPLEMENTATION-DECISIONS.md`   | Detailed provider-plugin authoring contract: minimal adapter API, provider definition/configuration, instrument discovery, history/live normalization, Binomo-derived protocol requirements, and provider-vs-data-service responsibility boundaries |
-| `REFERENCE-FEATURE-CATALOG.md`               | Traceability from the supplied Signal source to MVP and post-MVP phases                                                                                                                                                                             |
-| `IMPLEMENTATION-BACKLOG.md`                  | Canonical MVP and complete Signal user-visible feature migration backlog                                                                                                                                                                            |
-| `COMPLETE-TRADING-PLATFORM-BACKLOG.md`       | Detailed CTP task IDs, dependencies, acceptance evidence, selective Signal migration, library adoption and memory-safety plan                                                                                                                       |
+| `2026-07-30-mvp-architecture-specification-original.md` | MVP scope, quality attributes, component/process design, data flow, storage, security, testing, and acceptance criteria                                                                                                                             |
+| `../../architecture/decisions.md`                  | Accepted and proposed architecture decision records                                                                                                                                                                                                 |
+| `../../architecture/indicator-sdk-design.md`            | Detailed SDK/runtime decisions for clean `ta.*` authoring APIs, hidden data plumbing, incremental/MTF dependencies, dynamic provider/indicator configuration, and klinecharts settings synchronization                                              |
+| `PROVIDER-../../architecture/indicator-sdk-design.md`   | Detailed provider-plugin authoring contract: minimal adapter API, provider definition/configuration, instrument discovery, history/live normalization, Binomo-derived protocol requirements, and provider-vs-data-service responsibility boundaries |
+| `../../product/reference-feature-catalog.md`               | Traceability from the supplied Signal source to MVP and post-MVP phases                                                                                                                                                                             |
+| `../../roadmap/mvp-implementation-backlog.md`                  | Canonical MVP and complete Signal user-visible feature migration backlog                                                                                                                                                                            |
+| `../../roadmap/complete-trading-platform-backlog.md`       | Detailed CTP task IDs, dependencies, acceptance evidence, selective Signal migration, library adoption and memory-safety plan                                                                                                                       |
 | `contracts/erc-contracts.ts`                 | Illustrative TypeScript contracts for market data, providers, indicators, plots, signals, and IPC                                                                                                                                                   |
 | `contracts/plugin-manifest.schema.json`      | JSON Schema for installable provider and indicator plugin packages                                                                                                                                                                                  |
 | `contracts/workspace.schema.json`            | JSON Schema for the local MVP workspace document; drawing persistence is deliberately absent                                                                                                                                                        |

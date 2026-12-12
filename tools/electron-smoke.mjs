@@ -4,6 +4,7 @@ import path from "node:path";
 import electronPath from "electron";
 import {
   createElectronArguments,
+  createElectronChildEnvironment,
   runElectronProcess,
 } from "./electron-smoke-process.mjs";
 
@@ -23,28 +24,38 @@ const electronArguments = createElectronArguments({
   userDataPath,
   entryPath,
 });
+const electronEnvironment = createElectronChildEnvironment();
+const smokeTimeoutMs = 15_000;
+
+async function runMeasuredSmoke({ stage, args, readyMarker }) {
+  const startedAt = performance.now();
+  await runElectronProcess({
+    executable: electronPath,
+    args,
+    cwd: root,
+    env: electronEnvironment,
+    timeoutMs: smokeTimeoutMs,
+    readyMarker,
+  });
+  console.log(
+    JSON.stringify({
+      component: "electron-runtime-smoke",
+      stage,
+      elapsedMs: Number((performance.now() - startedAt).toFixed(1)),
+      budgetMs: smokeTimeoutMs,
+    }),
+  );
+}
 
 try {
-  await runElectronProcess({
-    executable: electronPath,
+  await runMeasuredSmoke({
+    stage: "data-utility-and-renderer-lifecycle",
     args: [dataUtilitySmokePath],
-    cwd: root,
-    env: {
-      ...process.env,
-      ELECTRON_DISABLE_SECURITY_WARNINGS: "true",
-    },
-    timeoutMs: 15_000,
     readyMarker: "ERC_CHART_DATA_UTILITY_SMOKE_READY",
   });
-  await runElectronProcess({
-    executable: electronPath,
+  await runMeasuredSmoke({
+    stage: "desktop-main-and-renderer-startup",
     args: electronArguments,
-    cwd: root,
-    env: {
-      ...process.env,
-      ELECTRON_DISABLE_SECURITY_WARNINGS: "true",
-    },
-    timeoutMs: 15_000,
     readyMarker: "ERC_CHART_SMOKE_READY",
   });
 } finally {

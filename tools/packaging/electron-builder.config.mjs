@@ -1,11 +1,15 @@
 import { electronFusePolicy } from "../../packages/electron-main/dist/index.js";
-import { applicationVersion, productName } from "./packaging-contract.mjs";
+import {
+  applicationVersion,
+  electronVersion,
+  productName,
+} from "./packaging-contract.mjs";
 
 export default {
   appId: "com.ercchart.desktop",
   productName,
   executableName: productName,
-  electronVersion: "44.0.0",
+  electronVersion,
   artifactName: "ERC-Chart-Setup-${version}.${ext}",
   directories: {
     app: "out/package-app",

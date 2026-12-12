@@ -7,7 +7,7 @@ export default tseslint.config(
     ignores: [
       "**/dist/**",
       "**/node_modules/**",
-      "docs/architecture/v1/contracts/**",
+      "docs/architecture/contracts/**",
     ],
   },
   eslint.configs.recommended,
