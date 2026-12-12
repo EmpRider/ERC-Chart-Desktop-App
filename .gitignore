@@ -58,3 +58,4 @@ bash.exe.stackdump
 /.mcp.json.*.bak
 /.tmp-added*.txt
 /agentdb.db*
+/graphify-out/*
