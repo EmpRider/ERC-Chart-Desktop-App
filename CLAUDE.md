@@ -58,7 +58,7 @@ Follow the returned loop:
 
 Named agents coordinate via `SendMessage`, not polling or shared state.
 
-```
+```text
 Lead (you) ←→ architect ←→ developer ←→ tester ←→ reviewer
               (named agents message each other directly)
 ```
@@ -67,30 +67,50 @@ Lead (you) ←→ architect ←→ developer ←→ tester ←→ reviewer
 
 ```javascript
 // ALL agents in ONE message, each knows WHO to message next
-Agent({ prompt: "Research the codebase. SendMessage findings to 'architect'.",
-  subagent_type: "researcher", name: "researcher", run_in_background: true })
-Agent({ prompt: "Wait for 'researcher'. Design solution. SendMessage to 'coder'.",
-  subagent_type: "system-architect", name: "architect", run_in_background: true })
-Agent({ prompt: "Wait for 'architect'. Implement it. SendMessage to 'tester'.",
-  subagent_type: "coder", name: "coder", run_in_background: true })
-Agent({ prompt: "Wait for 'coder'. Write tests. SendMessage results to 'reviewer'.",
-  subagent_type: "tester", name: "tester", run_in_background: true })
-Agent({ prompt: "Wait for 'tester'. Review code quality and security.",
-  subagent_type: "reviewer", name: "reviewer", run_in_background: true })
+Agent({
+  prompt: "Research the codebase. SendMessage findings to 'architect'.",
+  subagent_type: "researcher",
+  name: "researcher",
+  run_in_background: true,
+});
+Agent({
+  prompt: "Wait for 'researcher'. Design solution. SendMessage to 'coder'.",
+  subagent_type: "system-architect",
+  name: "architect",
+  run_in_background: true,
+});
+Agent({
+  prompt: "Wait for 'architect'. Implement it. SendMessage to 'tester'.",
+  subagent_type: "coder",
+  name: "coder",
+  run_in_background: true,
+});
+Agent({
+  prompt: "Wait for 'coder'. Write tests. SendMessage results to 'reviewer'.",
+  subagent_type: "tester",
+  name: "tester",
+  run_in_background: true,
+});
+Agent({
+  prompt: "Wait for 'tester'. Review code quality and security.",
+  subagent_type: "reviewer",
+  name: "reviewer",
+  run_in_background: true,
+});
 
 // Kick off the pipeline
-SendMessage({ to: "researcher", summary: "Start", message: "[task context]" })
+SendMessage({ to: "researcher", summary: "Start", message: "[task context]" });
 ```
 
 ### Patterns
 
-| Pattern | Flow | Use When |
-|---------|------|----------|
-| **Pipeline** | A → B → C → D | Sequential dependencies (feature dev) |
-| **Fan-out** | Lead → A, B, C → Lead | Independent parallel work (research) |
-| **Supervisor** | Lead ↔ workers | Ongoing coordination (complex refactor) |
+| Pattern        | Flow                  | Use When                                |
+| -------------- | --------------------- | --------------------------------------- |
+| **Pipeline**   | A → B → C → D         | Sequential dependencies (feature dev)   |
+| **Fan-out**    | Lead → A, B, C → Lead | Independent parallel work (research)    |
+| **Supervisor** | Lead ↔ workers        | Ongoing coordination (complex refactor) |
 
-### Rules
+### Coordination Rules
 
 - ALWAYS name agents — `name: "role"` makes them addressable
 - ALWAYS include comms instructions in prompts — who to message, what to send
@@ -103,6 +123,7 @@ SendMessage({ to: "researcher", summary: "Start", message: "[task context]" })
 ## Swarm & Routing
 
 ### Config
+
 - **Topology**: mesh (anti-drift)
 - **Max Agents**: 5
 - **Memory**: memory
@@ -115,25 +136,26 @@ npx @claude-flow/cli@3.84.0 swarm init --topology hierarchical --max-agents 8 --
 
 ### Agent Routing
 
-| Task | Agents | Topology |
-|------|--------|----------|
-| Bug Fix | researcher, coder, tester | hierarchical |
-| Feature | architect, coder, tester, reviewer | hierarchical |
-| Refactor | architect, coder, reviewer | hierarchical |
-| Performance | perf-engineer, coder | hierarchical |
-| Security | security-architect, auditor | hierarchical |
+| Task        | Agents                             | Topology     |
+| ----------- | ---------------------------------- | ------------ |
+| Bug Fix     | researcher, coder, tester          | hierarchical |
+| Feature     | architect, coder, tester, reviewer | hierarchical |
+| Refactor    | architect, coder, reviewer         | hierarchical |
+| Performance | perf-engineer, coder               | hierarchical |
+| Security    | security-architect, auditor        | hierarchical |
 
 ### When to Swarm
+
 - **YES**: 3+ files, new features, cross-module refactoring, API changes, security, performance
 - **NO**: single file edits, 1-2 line fixes, docs updates, config changes, questions
 
 ### 3-Tier Model Routing
 
-| Tier | Handler | Use Cases |
-|------|---------|-----------|
-| 1 | Agent Booster (WASM) | Simple transforms — skip LLM, use Edit directly |
-| 2 | Haiku | Simple tasks, low complexity |
-| 3 | Sonnet/Opus | Architecture, security, complex reasoning |
+| Tier | Handler              | Use Cases                                       |
+| ---- | -------------------- | ----------------------------------------------- |
+| 1    | Agent Booster (WASM) | Simple transforms — skip LLM, use Edit directly |
+| 2    | Haiku                | Simple tasks, low complexity                    |
+| 3    | Sonnet/Opus          | Architecture, security, complex reasoning       |
 
 ## Build & Test
 

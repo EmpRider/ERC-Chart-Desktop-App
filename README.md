@@ -15,11 +15,12 @@ output arrays or compatibility metadata.
 
 ## Current status
 
-Source version `1.1.2` includes live provider/history integration, klinecharts,
-indicator workers, plugin management, and recoverable per-instance workspace
-sessions. Canonical market data and SQLite operations now run in the data utility
-process; main retains provider supervision, privileged operations, and credentials.
-History uses an identity-versioned cache; drawings remain session-only.
+Source version `1.1.4` includes live provider/history integration, klinecharts,
+indicator workers, plugin management, recoverable per-instance workspace
+sessions, and integrated drawing tools. Canonical market data and SQLite
+operations now run in the data utility process; main retains provider
+supervision, privileged operations, and credentials. History uses an
+identity-versioned cache; drawings remain session-only.
 
 Local validation on 2026-09-07 passed build, typecheck, lint, focused regressions,
 boundaries, real-process history/live/crash checks, fresh-process cache reuse,
