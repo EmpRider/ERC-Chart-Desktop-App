@@ -1678,3 +1678,9 @@ agentdb.db-wal
 .swarm/model-router-state.json
 .agentic-qe/logs/2026-12-09.md
 .cursor/rules/signal-reference-only.mdc
+.omc/project-memory.json
+.omc/state/sessions/db4622b2-247e-439b-9e82-2699686fdc43/session-started.json
+.omc/state/sessions/e7530f94-15b5-491b-a751-32cdbac6c202/session-started.json
+.omc/state/idle-notif-cooldown.json
+.omc/state/sessions/e7530f94-15b5-491b-a751-32cdbac6c202/last-tool-error-state.json
+.omc/state/sessions/e7530f94-15b5-491b-a751-32cdbac6c202/pre-tool-advisory-throttle.json
