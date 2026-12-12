@@ -1,0 +1,62 @@
+{
+  "note": "Differences between the SDK outputs locked in ta-golden.json and a naive pure-reference implementation over the deterministic 40-bar fixture. Ranges are bar indexes within the fixture. All are warm-up / boundary behaviours governed by ADR-017 (finalized-only default; provisional building-bar state replaceable), not regressions.",
+  "classifications": [
+    {
+      "function": "highest / lowest",
+      "indexes": [0, 12],
+      "sdk": "partial-window best-so-far (finite)",
+      "reference": "NaN until the window is full",
+      "classification": "intentional change",
+      "basis": "ADR-017 building-bar replaceable state; existing createHighestKernel/createLowestKernel tests confirm partial-window behaviour"
+    },
+    {
+      "function": "stoch %k",
+      "indexes": [0, 12],
+      "sdk": "50 on degenerate single-bar span",
+      "reference": "NaN until the window is full",
+      "classification": "intentional change",
+      "basis": "Degenerate span (high == low) returns 50 instead of NaN"
+    },
+    {
+      "function": "RSI",
+      "indexes": [13, 26],
+      "sdk": "steady RSI from bar 13 onward",
+      "reference": "identical from bar 13 onward; reference seeds gain/loss one bar earlier",
+      "classification": "intentional change",
+      "basis": "RMA kernel gain/loss invalid handling delays reference warm-up by one bar relative to naive seeding"
+    },
+    {
+      "function": "linreg",
+      "indexes": [13, 39],
+      "sdk": "one bar later than naive window-full boundary",
+      "reference": "finite at the first full window",
+      "classification": "intentional change",
+      "basis": "Kernel commits on finalized phase; warm-up checks committed count + candidate"
+    },
+    {
+      "function": "normalize",
+      "indexes": [13, 39],
+      "sdk": "one bar later than naive window-full boundary",
+      "reference": "finite at the first full window",
+      "classification": "intentional change",
+      "basis": "Same window-boundary warm-up as linreg"
+    },
+    {
+      "function": "MACD signal",
+      "indexes": [33, 39],
+      "sdk": "signal EMA one bar later than naive seeding",
+      "reference": "signal finite one bar earlier",
+      "classification": "intentional change",
+      "basis": "Signal EMA kernel seeds over the MACD series including NaN bars"
+    },
+    {
+      "function": "ADX",
+      "indexes": [26, 39],
+      "sdk": "ADX finite from bar 26 onward",
+      "reference": "one bar later",
+      "classification": "intentional change",
+      "basis": "DX-to-ADX RMA warm-up boundary"
+    }
+  ],
+  "unresolved": []
+}
