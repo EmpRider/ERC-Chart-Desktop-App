@@ -362,7 +362,6 @@ function periodForTimeframe(timeframeId: string): Period {
   return { type, span };
 }
 
-
 function toKLineCandle(candle: Candle): KLineData {
   return {
     timestamp: candle.openTimeMs,

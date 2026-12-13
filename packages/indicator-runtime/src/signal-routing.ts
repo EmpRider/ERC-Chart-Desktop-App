@@ -1,7 +1,4 @@
-import {
-  isFiniteNumber,
-  isRecord,
-} from "@erc-chart/contracts";
+import { isFiniteNumber, isRecord } from "@erc-chart/contracts";
 import type {
   IndicatorRuntimeSignal,
   IndicatorRuntimeSignalSource,
