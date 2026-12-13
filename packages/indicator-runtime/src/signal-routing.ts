@@ -1,3 +1,7 @@
+import {
+  isFiniteNumber,
+  isRecord,
+} from "@erc-chart/contracts";
 import type {
   IndicatorRuntimeSignal,
   IndicatorRuntimeSignalSource,
@@ -323,14 +327,6 @@ function redact(value: string): string {
 
 function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function isFiniteNumber(value: unknown): value is number {
-  return typeof value === "number" && Number.isFinite(value);
 }
 
 function isSafeTime(value: unknown): value is number {

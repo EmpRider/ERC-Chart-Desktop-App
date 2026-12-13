@@ -28,6 +28,9 @@ export {
   isInstalledIndicatorList,
   isInstalledIndicatorSummary,
   materializeIndicatorWorkerCandleSnapshot,
+  isRecord,
+  isFiniteNumber,
+  isCandle,
 } from "./indicator-management.js";
 export type {
   IndicatorImportPreview,

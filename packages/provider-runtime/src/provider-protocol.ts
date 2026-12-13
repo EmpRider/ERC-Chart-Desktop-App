@@ -1,5 +1,7 @@
 import {
   ipcContractVersion,
+  isFiniteNumber,
+  isRecord,
   isUtilityControlMessage,
   isUtilityStatusMessage,
   type Candle,
@@ -335,10 +337,6 @@ const providerStatuses = new Set<ProviderStatus>([
   "reconnecting",
 ]);
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
 function hasExactKeys(
   value: Record<string, unknown>,
   required: readonly string[],
@@ -539,10 +537,6 @@ function isWebSocketCloseCode(value: unknown): value is number {
     value >= 1000 &&
     value <= 4999
   );
-}
-
-function isFiniteNumber(value: unknown): value is number {
-  return typeof value === "number" && Number.isFinite(value);
 }
 
 function isSafeInteger(value: unknown): value is number {

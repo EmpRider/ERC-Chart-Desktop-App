@@ -1,6 +1,7 @@
 import {
   isIndicatorRuntimeSnapshot,
   isIndicatorWorkerCandleSnapshot,
+  isRecord,
 } from "@erc-chart/contracts";
 import type {
   Candle,
@@ -284,10 +285,6 @@ function defaultWorkerFactory(instanceId: string): IndicatorWorkerLike {
     type: "module",
     name: `erc-indicator:${instanceId}`,
   });
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function isSafeGeneration(value: unknown): value is number {

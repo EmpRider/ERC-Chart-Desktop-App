@@ -54,7 +54,10 @@ import {
   type PluginIndicatorSync,
 } from "./plugin-indicators.js";
 import { ProviderToolbarIcon } from "./provider-toolbar-icons.js";
-import { maximumIndicatorsPerWorkspace } from "./workspace.js";
+import {
+  maximumIndicatorsPerWorkspace,
+  timeframeDurationMs,
+} from "./workspace.js";
 
 export interface ProviderChartSession extends ImportedProviderSession {
   readonly series?: ProviderSeriesChange;
@@ -359,27 +362,6 @@ function periodForTimeframe(timeframeId: string): Period {
   return { type, span };
 }
 
-function timeframeDurationMs(timeframeId: string): number {
-  const match = /^(\d+)(s|m|h|d|w|M|y)$/u.exec(timeframeId);
-  if (match === null) return 60_000;
-  const span = Number(match[1]);
-  const unit = match[2];
-  const multiplier =
-    unit === "s"
-      ? 1_000
-      : unit === "m"
-        ? 60_000
-        : unit === "h"
-          ? 3_600_000
-          : unit === "d"
-            ? 86_400_000
-            : unit === "w"
-              ? 604_800_000
-              : unit === "M"
-                ? 2_592_000_000
-                : 31_536_000_000;
-  return span * multiplier;
-}
 
 function toKLineCandle(candle: Candle): KLineData {
   return {
@@ -522,7 +504,7 @@ export async function loadKLineHistoryPage(
   if (toMs === 0) {
     return { data: [], more: { forward: false, backward: false } };
   }
-  const durationMs = timeframeDurationMs(session.timeframeId);
+  const durationMs = timeframeDurationMs(session.timeframeId) ?? 60_000;
   const fromMs = Math.max(0, toMs - durationMs * providerHistoryPageSize);
   const candles = await requestProviderHistory({
     profileId: session.profileId,
