@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Public-SDK-only example provider plugins",
+  "description": "Public-SDK-only example provider plugins. Intentional example package — no tests, excluded from test:unit.",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
