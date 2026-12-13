@@ -14,6 +14,33 @@ export interface ChartSlot {
   readonly persisted?: Omit<PersistedWorkspaceChartSlot, "id">;
 }
 
+/**
+ * Canonical timeframeId → milliseconds (s|m|h|d|w|M|y). Returns undefined
+ * for malformed ids; callers choose their own fallback.
+ */
+export function timeframeDurationMs(timeframeId: string): number | undefined {
+  const match = /^(\d+)(s|m|h|d|w|M|y)$/u.exec(timeframeId);
+  if (match === null) return undefined;
+  const amount = Number(match[1]);
+  const unit = match[2];
+  const multiplier =
+    unit === "s"
+      ? 1_000
+      : unit === "m"
+        ? 60_000
+        : unit === "h"
+          ? 3_600_000
+          : unit === "d"
+            ? 86_400_000
+            : unit === "w"
+              ? 604_800_000
+              : unit === "M"
+                ? 2_592_000_000
+                : 31_536_000_000;
+  const result = amount * multiplier;
+  return Number.isSafeInteger(result) && result > 0 ? result : undefined;
+}
+
 export interface WorkspaceTab {
   readonly id: string;
   readonly title: string;

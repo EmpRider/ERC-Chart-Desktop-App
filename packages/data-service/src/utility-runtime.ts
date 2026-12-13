@@ -9,6 +9,7 @@ import {
   isDataUtilityUpstreamResult,
   isProviderHistoryLoadRequest,
   isProviderLiveSubscriptionRequest,
+  isRecord,
   isUtilityControlMessage,
   type DataUtilityCommand,
   type DataUtilityUpstreamRequest,
@@ -78,10 +79,6 @@ interface UpstreamLiveSink {
 }
 
 const maximumPendingRequests = 256;
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
 
 function exactFields(
   value: Record<string, unknown>,

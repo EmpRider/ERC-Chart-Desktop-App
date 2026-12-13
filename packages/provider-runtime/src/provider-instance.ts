@@ -4,6 +4,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import {
   hostApiVersion,
+  isRecord,
   providerContractVersion,
   type PluginManifestPermissions,
 } from "@erc-chart/contracts";
@@ -127,10 +128,6 @@ function requireText(
     );
   }
   return value;
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function installedRootForUrl(url: string | undefined): string | undefined {

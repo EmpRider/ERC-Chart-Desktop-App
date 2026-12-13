@@ -4,6 +4,7 @@ import {
   isDataUtilityEvent,
   isDataUtilityResult,
   isDataUtilityUpstreamRequest,
+  isRecord,
   type Candle,
   type DataUtilityInitMessage,
   type DataUtilityOperation,
@@ -137,10 +138,6 @@ function requirePositiveBoundedInteger(value: number, label: string): number {
   if (!Number.isSafeInteger(value) || value < 1 || value > 1_000_000)
     throw new Error(`${label} is invalid.`);
   return value;
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function upstreamFailure(

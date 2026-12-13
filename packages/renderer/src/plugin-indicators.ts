@@ -31,6 +31,7 @@ import {
   indicatorShapeText,
   indicatorShapeTextSize,
 } from "./indicator-shape-style.js";
+import { timeframeDurationMs } from "./workspace.js";
 
 export type PluginIndicatorSync = (
   request: BrowserIndicatorSyncRequest,
@@ -697,22 +698,6 @@ export function alignPluginIndicatorSnapshotRows(
     snapshot.points.map((point) => [point.openTimeMs, rowForPoint(point)]),
   );
   return dataList.map((data) => points.get(data.timestamp) ?? {});
-}
-
-function timeframeDurationMs(timeframeId: string): number | undefined {
-  const match = /^(\d+)(s|m|h|d)$/u.exec(timeframeId);
-  if (match === null) return undefined;
-  const amount = Number(match[1]);
-  const multiplier =
-    match[2] === "s"
-      ? 1_000
-      : match[2] === "m"
-        ? 60_000
-        : match[2] === "h"
-          ? 3_600_000
-          : 86_400_000;
-  const result = amount * multiplier;
-  return Number.isSafeInteger(result) && result > 0 ? result : undefined;
 }
 
 function dependencyPointForRow(

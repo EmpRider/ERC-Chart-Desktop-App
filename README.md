@@ -8,6 +8,8 @@ The product uses Binomo as its first market-data provider. The application is de
 
 Start with the [documentation portal](docs/README.md). It links product requirements, architecture, contracts, implementation guides, validation evidence, roadmaps, governance rules, and dated historical design records.
 
+Repository contributors and coding agents should read [AGENTS.md](AGENTS.md) for the shared navigation and change rules. Claude Code also reads [CLAUDE.md](CLAUDE.md), which points to the same instructions.
+
 Key references:
 
 - [Product requirements and MVP scope](docs/product/requirements.md)

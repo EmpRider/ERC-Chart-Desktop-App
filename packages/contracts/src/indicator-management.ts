@@ -228,8 +228,32 @@ export interface IndicatorRuntimeSnapshot {
   readonly signals: readonly IndicatorRuntimeSignal[];
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+/**
+ * Shared pure type-guards. Re-exported so every workspace can import one
+ * canonical definition instead of copy-pasting `isRecord`/`isCandle`/
+ * `isFiniteNumber` across packages.
+ */
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+export function isCandle(value: unknown): value is Candle {
+  return (
+    isRecord(value) &&
+    isBoundedText(value.instrumentId) &&
+    isBoundedText(value.timeframeId) &&
+    Number.isSafeInteger(value.openTimeMs) &&
+    Number(value.openTimeMs) >= 0 &&
+    isFiniteNumber(value.open) &&
+    isFiniteNumber(value.high) &&
+    isFiniteNumber(value.low) &&
+    isFiniteNumber(value.close) &&
+    (value.volume === undefined || isFiniteNumber(value.volume))
+  );
+}
+
+export function isFiniteNumber(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value);
 }
 
 function isBoundedText(value: unknown, maximum = 256): value is string {
@@ -247,10 +271,6 @@ function isOptionalShapeText(value: unknown): value is string {
 
 function isIdentifier(value: unknown): value is string {
   return isBoundedText(value, 256) && /^[A-Za-z0-9._:-]+$/u.test(value);
-}
-
-function isFiniteNumber(value: unknown): value is number {
-  return typeof value === "number" && Number.isFinite(value);
 }
 
 function isStringArray(value: unknown): value is readonly string[] {
@@ -578,21 +598,6 @@ export function isIndicatorImportPreviewResult(
   value: unknown,
 ): value is IndicatorImportPreview | null {
   return value === null || isIndicatorImportPreview(value);
-}
-
-function isCandle(value: unknown): value is Candle {
-  return (
-    isRecord(value) &&
-    isBoundedText(value.instrumentId) &&
-    isBoundedText(value.timeframeId) &&
-    Number.isSafeInteger(value.openTimeMs) &&
-    Number(value.openTimeMs) >= 0 &&
-    isFiniteNumber(value.open) &&
-    isFiniteNumber(value.high) &&
-    isFiniteNumber(value.low) &&
-    isFiniteNumber(value.close) &&
-    (value.volume === undefined || isFiniteNumber(value.volume))
-  );
 }
 
 export function createIndicatorWorkerCandleSnapshot(
