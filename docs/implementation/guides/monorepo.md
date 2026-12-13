@@ -18,22 +18,26 @@ Do not run a second package manager or create lockfiles inside a workspace.
 
 ## Workspace Map
 
-| Workspace                    | Public package                 | Responsibility                                                                    |
-| ---------------------------- | ------------------------------ | --------------------------------------------------------------------------------- |
-| `apps/desktop`               | `@erc-chart/desktop`           | Electron application composition and packaging entry                              |
-| `packages/contracts`         | `@erc-chart/contracts`         | Pure versioned data shapes, error codes, capability identifiers, and validators   |
-| `packages/electron-main`     | `@erc-chart/electron-main`     | Lifecycle, privileged APIs, process supervision, protocols, and security policy   |
-| `packages/preload`           | `@erc-chart/preload`           | Narrow renderer bridge generated from allowlisted IPC contracts                   |
-| `packages/renderer`          | `@erc-chart/renderer`          | React shell, chart-slot composition, UI state, klinecharts integration, and views |
-| `packages/data-service`      | `@erc-chart/data-service`      | Canonical market-data state, candle building, cache coordination, and revisions   |
-| `packages/provider-sdk`      | `@erc-chart/provider-sdk`      | Provider manifest and adapter authoring API                                       |
-| `packages/provider-runtime`  | `@erc-chart/provider-runtime`  | Validated provider loading and utility-process protocol                           |
-| `packages/indicator-sdk`     | `@erc-chart/indicator-sdk`     | Indicator manifest, inputs, outputs, and plot authoring API                       |
-| `packages/indicator-runtime` | `@erc-chart/indicator-runtime` | Worker lifecycle, dependency graph, budgets, and output validation                |
-| `packages/storage`           | `@erc-chart/storage`           | SQLite, workspace persistence, and migration APIs                                 |
-| `packages/testing`           | `@erc-chart/testing`           | Contract fixtures, builders, and conformance helpers                              |
+| Workspace                     | Public package                  | Responsibility                                                                    |
+| ----------------------------- | ------------------------------- | --------------------------------------------------------------------------------- |
+| `apps/desktop`                | `@erc-chart/desktop`            | Electron application composition and packaging entry                              |
+| `packages/contracts`          | `@erc-chart/contracts`          | Pure versioned data shapes, error codes, capability identifiers, and validators   |
+| `packages/electron-main`      | `@erc-chart/electron-main`      | Lifecycle, privileged APIs, process supervision, protocols, and security policy   |
+| `packages/preload`            | `@erc-chart/preload`            | Narrow renderer bridge generated from allowlisted IPC contracts                   |
+| `packages/renderer`           | `@erc-chart/renderer`           | React shell, chart-slot composition, UI state, klinecharts integration, and views |
+| `packages/data-service`       | `@erc-chart/data-service`       | Canonical market-data state, candle building, cache coordination, and revisions   |
+| `packages/provider-sdk`       | `@erc-chart/provider-sdk`       | Provider manifest and adapter authoring API                                       |
+| `packages/provider-runtime`   | `@erc-chart/provider-runtime`   | Validated provider loading and utility-process protocol                           |
+| `packages/indicator-sdk`      | `@erc-chart/indicator-sdk`      | Indicator manifest, inputs, outputs, and plot authoring API                       |
+| `packages/indicator-runtime`  | `@erc-chart/indicator-runtime`  | Worker lifecycle, dependency graph, budgets, and output validation                |
+| `packages/storage`            | `@erc-chart/storage`            | SQLite, workspace persistence, and migration APIs                                 |
+| `packages/testing`            | `@erc-chart/testing`            | Contract fixtures, builders, and conformance helpers                              |
+| `packages/indicator-examples` | `@erc-chart/indicator-examples` | Public-SDK-only example indicator plugins                                         |
+| `packages/provider-examples`  | `@erc-chart/provider-examples`  | Public-SDK-only example provider plugins                                          |
+| `packages/replay`             | `@erc-chart/replay`             | Deterministic replay clock and backtest simulation over ERC market data           |
+| `packages/risk-engine`        | `@erc-chart/risk-engine`        | Pre-trade risk evaluation, kill switches, and execution routing (no live broker)  |
 
-Each application workspace has a strict TypeScript project and one public root
+Each app and package workspace has a strict TypeScript project and one public root
 entry. Import another workspace only through its package name:
 
 ```typescript
@@ -61,6 +65,20 @@ v1. In particular:
 - renderer cannot depend on privileged main, provider-runtime, or storage
   internals; and
 - circular workspace dependencies are forbidden.
+
+## Tool Workspaces and Script Entrypoints
+
+The two registered tool workspaces are `tools/delivery-governance` and
+`tools/workspace-boundaries`. Their package manifests and scripts are part of
+the root npm workspace inventory. `tools/application-gates`,
+`tools/indicator-authoring`, and `tools/packaging` are supporting tool
+directories, not additional npm workspaces.
+
+Root-level `tools/*.mjs` files are stable command entrypoints referenced by
+root `package.json` scripts, formatting/lint commands, tests, and CI workflows.
+Keep those paths stable. When an entrypoint or helper must move, update and
+validate every script, workflow, test, and import that refers to it; do not
+reorganize files based on folder aesthetics alone.
 
 Run `npm run boundaries:check` to validate the inventory, manifests,
 dependencies, imports, project references, pinned toolchain, and one-lockfile

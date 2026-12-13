@@ -58,7 +58,9 @@ decisions that need the user's decision.
   Windows sandbox.
 - The CodeGraph index was subsequently checked: 320 files, 4,666 nodes,
   15,734 edges, no pending changes, current extraction version and no reindex
-  recommendation. RuFlo project initialization is already present.
+  recommendation. Local `.claude-flow/` initialization artifacts were also
+  present at this baseline; those files alone do not establish that a Claude
+  Code MCP plugin/server is configured or available.
 
 ### Signal reference project baseline (read-only inspection)
 
