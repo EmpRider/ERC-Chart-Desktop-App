@@ -36,7 +36,9 @@
 
 ### 21.4 Behavioral reference tests
 
-Reproduce confirmed Signal behavior with black-box tests for:
+Use Signal only as a read-only source of behavioural requirements. Implement black-box tests against ERC-native contracts; do not copy Signal implementation code, architecture, APIs, or runtime. Classify each observed difference as a defect, an approved improvement/replacement, an exclusion, or unresolved before changing behaviour.
+
+Reproduce confirmed and product-approved Signal behaviour with black-box tests for:
 
 - pointer-anchored wheel zoom;
 - horizontal pan and right-side future space;
@@ -71,7 +73,7 @@ Required release workload:
 - continuous crosshair movement, pan, and zoom;
 - periodic workspace/cache writes.
 
-Also test two concurrent application instances. Results must include frame-time percentiles, tick-to-paint latency, history-load time, calculation time by indicator, process memory, CPU, and queue depth.
+Also test two concurrent application instances. Results must include frame-time percentiles/FPS, tick-to-paint latency, history-load time, calculation time by indicator, process memory, CPU, and queue depth. Component microbenchmarks do not substitute for this end-to-end workload on the approved minimum PC.
 
 ### 21.7 Installer tests
 
@@ -82,6 +84,13 @@ Also test two concurrent application instances. Results must include frame-time 
 - paths containing spaces and non-ASCII characters;
 - upgrade over an earlier test build while preserving data;
 - application and installer signature verification when signing is enabled.
+
+### 21.8 Behavioural traceability and SDK example CI
+
+- Every relevant reference-derived feature has an explicit preserve/reimplement, improve, replace, exclude, or unresolved disposition with exact source commit, ERC implementation, and test evidence.
+- Current public SDK example indicator tests run as part of the normal unit and delivery/release gates. They must not be labelled legacy tests when they exercise the current SDK.
+- Fixed-expiry/binary outcome simulation and conventional trade backtesting have separate specifications and deterministic acceptance suites.
+- Historical inventory/traceability snapshots are never treated as current status without exact-head refresh.
 
 ## 22. MVP release gates
 

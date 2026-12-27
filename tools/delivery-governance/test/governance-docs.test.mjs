@@ -20,7 +20,10 @@ test("review runbook distinguishes machine gates from manual AI evidence", async
     "eight first-pass epic reviews plus two re-reviews",
     "Any code commit invalidates prior review evidence",
     "Solo-maintainer mode permits `EmpRider` to author and merge",
-    "`Delivery gates`, `semgrep-cloud-platform/scan`, and `CodeRabbit`",
+    "`semgrep-cloud-platform/scan` and `CodeRabbit` are the required GitHub status",
+    "temporary implementation-alignment stage",
+    "not a required merge",
+    "continues to run and report its result",
     "all review conversations are resolved",
     "fail-closed",
     "no administrator bypass",
@@ -111,6 +114,10 @@ test("solo-maintainer amendment preserves the enforceable boundary", async () =>
 
 test("delivery workflow executes every governance verification command", async () => {
   const workflow = await read(".github/workflows/delivery-gates.yml");
+  assert.ok(
+    workflow.includes(".github/workflows/delivery-gates.yml|.github/rulesets/*|docs/governance/*|tools/delivery-governance/*"),
+    "ruleset and governance-document changes must skip the application suite",
+  );
   for (const command of [
     "npm install --global npm@12.0.2",
     "npm ci --ignore-scripts",

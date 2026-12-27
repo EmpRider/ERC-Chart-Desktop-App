@@ -5,7 +5,6 @@ import test from "node:test";
 const root = new URL("../../../", import.meta.url);
 const REQUIRED_CONTEXTS = [
   "CodeRabbit",
-  "Delivery gates",
   "semgrep-cloud-platform/scan",
 ];
 
@@ -37,6 +36,7 @@ function assertSoloMaintainer(document, mergeMethod) {
   const statusChecks = rule(document, "required_status_checks").parameters;
   assert.equal(statusChecks.strict_required_status_checks_policy, true);
   assert.deepEqual(contexts(document), REQUIRED_CONTEXTS);
+  assert.ok(!contexts(document).includes("Delivery gates"));
 
   assert.deepEqual(document.bypass_actors, []);
   assert.ok(rule(document, "deletion"));
@@ -57,4 +57,16 @@ test("epic ruleset enforces solo-maintainer task review gates", async () => {
   assert.equal(document.enforcement, "active");
   assert.deepEqual(document.conditions.ref_name.include, ["refs/heads/epic/*"]);
   assertSoloMaintainer(document, "squash");
+});
+
+
+test("Delivery gates workflow remains enabled but non-blocking during alignment", async () => {
+  const workflow = await readFile(
+    new URL(".github/workflows/delivery-gates.yml", root),
+    "utf8",
+  );
+  assert.match(workflow, /^name: Delivery gates$/m);
+  assert.match(workflow, /^  pull_request:$/m);
+  assert.match(workflow, /^  delivery-gates:$/m);
+  assert.match(workflow, /^    if: always\(\)$/m);
 });
