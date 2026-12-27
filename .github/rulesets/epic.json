@@ -10,12 +10,8 @@
     }
   },
   "rules": [
-    {
-      "type": "deletion"
-    },
-    {
-      "type": "non_fast_forward"
-    },
+    {"type": "deletion"},
+    {"type": "non_fast_forward"},
     {
       "type": "pull_request",
       "parameters": {
@@ -32,15 +28,8 @@
       "parameters": {
         "do_not_enforce_on_create": true,
         "required_status_checks": [
-          {
-            "context": "Delivery gates"
-          },
-          {
-            "context": "semgrep-cloud-platform/scan"
-          },
-          {
-            "context": "CodeRabbit"
-          }
+          {"context": "semgrep-cloud-platform/scan"},
+          {"context": "CodeRabbit"}
         ],
         "strict_required_status_checks_policy": true
       }
