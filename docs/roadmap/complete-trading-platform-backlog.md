@@ -403,7 +403,7 @@ simulation policies; never confuse them with live risk authorization.
 | CTP-155 | P1       | Export/import optimizer results as JSON and CSV, plus self-contained HTML report when requested.                              | CTP-150–154. Artifacts include data/config/engine provenance and can rehydrate the exact supported indicator/workspace configuration.   |
 | CTP-156 | P2       | Add batch dataset management and time-based split utilities (day/month/custom windows) to the desktop optimizer workspace.    | CTP-151/154. Splits preserve chronological order, gaps and timezone semantics; large imports run outside the renderer.                  |
 
-### Epic CTP-16 — Persistence, data import/export and migration UX
+### Epic CTP-16 — Persistence, data import/export and approved data-conversion UX
 
 **Goal:** Replace browser-local storage behaviors with native desktop
 persistence while preserving portable user workflows.
