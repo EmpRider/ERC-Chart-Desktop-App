@@ -2,7 +2,7 @@
 
 **Evidence cutoff:** detailed compliance and performance evidence dated 2026-09-19; current-state inventory refreshed through ECDD-264.
 
-**Freshness and scope:** this consolidation preserves dated evidence; it is not a fresh audit of current main (ff355b0). The ECDD-263 compliance matrix does not prove the later ECDD-264 follow-up. Performance figures are bounded workload measurements, not interactive FPS or whole-application latency.
+**Freshness and scope:** this is a historical consolidation of dated evidence, not a fresh audit of the current branch. The 2026-12-27 pre-implementation audit inspected ERC main at `d8dc0072f629e92b96352d2108f751c2608a0487`; this document's earlier snapshots do not establish current-main status. The ECDD-263 compliance matrix does not prove the later ECDD-264 follow-up. Performance figures are bounded workload measurements, not interactive FPS or whole-application latency. Re-fetch current source and tests before using any status here to scope new work.
 
 ## Evidence authority
 
