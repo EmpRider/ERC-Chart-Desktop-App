@@ -15,12 +15,15 @@ workspace contract.
 2. Read [the documentation portal](docs/README.md) and the
    [monorepo guide](docs/implementation/guides/monorepo.md) when the task touches
    architecture, workspaces, dependencies, or tooling.
-3. Read the nearest `CONTEXT.md` before editing a folder.
-4. Claude Code reads [CLAUDE.md](CLAUDE.md), which points back to these shared
+3. Read [Pre-Implementation Alignment Guardrails](docs/governance/pre-implementation-alignment-guardrails.md) before any Signal-derived feature, replay/backtest/indicator/TA work, Exit Plan work, cross-package architecture change, or new feature implementation based on prior product behaviour. These rules are mandatory.
+4. Read the nearest `CONTEXT.md` before editing a folder.
+5. Claude Code reads [CLAUDE.md](CLAUDE.md), which points back to these shared
    rules; do not expect a separate Claude-only toolchain to be configured.
 
 ## Authority and boundaries
 
+- Signal is a read-only behavioural/requirements reference only. It is not an implementation foundation, architecture template, code source to port, or legacy compatibility target. Follow [the mandatory pre-implementation guardrails](docs/governance/pre-implementation-alignment-guardrails.md); do not copy Signal source/classes/runtime/APIs or introduce legacy compatibility without an explicit product-owner-approved amendment.
+- Preserve approved behaviour, not old implementation. Reimplement or improve it through ERC-native contracts; distinguish fixed-expiry simulation from conventional trade backtesting.
 - User-confirmed requirements and accepted architecture decisions outrank
   summaries and historical plans. Follow the source-of-truth order in
   [docs/README.md](docs/README.md).

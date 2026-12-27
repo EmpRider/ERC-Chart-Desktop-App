@@ -1,22 +1,26 @@
-# ERC-Chart Implementation Backlog — MVP and Signal Feature Migration
+# ERC-Chart Implementation Backlog — MVP and Behavioural Feature Coverage
 
 Version: 1.0 draft
-Scope: Existing MVP plus complete, user-visible Signal feature parity
+Scope: Existing MVP plus approved, user-visible behavioural requirements derived from the Signal reference
 Ordering: dependency order, not a calendar estimate
 
-The MVP epics below define the desktop foundation. The post-MVP migration
-program at the end of this document is also in scope: **all safe, user-visible
-Signal features are to be accounted for and migrated**, not only the current
-backtesting examples. The detailed task IDs, acceptance evidence, library
-decisions and dependency waves live in
+The MVP epics below define the desktop foundation. The post-MVP behavioural
+coverage programme at the end of this document is also in scope: **all relevant
+safe, user-visible Signal behaviours must be accounted for and given an explicit
+preserve/reimplement, improve, replace, exclude, or unresolved disposition**.
+This does not require copying Signal source or maintaining legacy compatibility.
+The detailed task IDs, acceptance evidence, library decisions and dependency
+waves live in
 [`COMPLETE-TRADING-PLATFORM-BACKLOG.md`](complete-trading-platform-backlog.md).
 The feature-by-feature source mapping lives in
 [`REFERENCE-FEATURE-CATALOG.md`](../product/reference-feature-catalog.md).
 
-Signal is the behavioral reference, not the implementation architecture.
-Retain ERC-Chart's Electron/TypeScript boundaries, canonical Data Service,
-Indicator SDK, klinecharts renderer and SQLite persistence. Do not re-create
-Signal's browser userscript runtime or custom chart engine.
+Signal is a read-only behavioural/requirements reference, not the implementation
+architecture or codebase. Preserve approved behaviour through independently
+designed ERC-native implementations. Do not copy/port Signal source, preserve
+legacy indicator/API/runtime compatibility, or re-create its browser userscript
+runtime or custom chart engine. Follow the mandatory [pre-implementation
+guardrails](../governance/pre-implementation-alignment-guardrails.md).
 
 ## Global definition of done
 
@@ -391,11 +395,14 @@ use.
 
 - verify the 8 Signal built-ins against the 8 existing ERC definitions; avoid
   duplicate implementations and record any mathematical/UI differences;
-- migrate and verify all 21 Signal plugin indicators through the existing ERC
-  plugin/Indicator SDK and klinecharts adapter;
-- port the four Signal Pine reference scripts into TypeScript Indicator SDK
-  modules; do not embed a Pine interpreter or a second runtime;
-- complete the 36-function TA compatibility catalogue, retaining ERC's
+- independently reimplement and verify each approved Signal plugin indicator's
+  required domain behaviour through the current ERC plugin/Indicator SDK and
+  klinecharts adapter;
+- derive requirements and deterministic fixtures from the four Signal Pine
+  reference scripts, then write new TypeScript Indicator SDK implementations;
+  do not copy Pine source, embed a Pine interpreter, or add a second runtime;
+- complete the approved TA behavioural coverage catalogue through ERC-native
+  semantics, retaining ERC's
   existing incremental moving-average family, ATR, DMI, RSI, highest/lowest
   and crossover kernels; add only proven missing semantics (including MACD,
   Bollinger, Stochastic, True Range, ADX result compatibility, linreg, stdev,
@@ -407,7 +414,7 @@ use.
   existing typed plot protocol;
 - implement indicator search/selection, category, duplicate instances,
   config/style editing, panel controls, enable/disable, defaults, presets and
-  compatible JSON import/export;
+  explicitly versioned ERC-native JSON import/export;
 - establish golden parity fixtures for formula seeding/warm-up, inputs,
   defaults, outputs, colors, plot positions, signals, confirmed/provisional
   behavior, MTF and lifecycle cleanup.
@@ -417,7 +424,8 @@ Reference Feature Catalogue and the CTP program backlog.
 
 ## Post-MVP Epic 14 — Optimizer and reproducible research
 
-- migrate Signal seed/profile schema, validation, versions and preset workflow;
+- derive seed/profile user-workflow requirements from Signal and define a new
+  versioned ERC-native schema, validation, and preset workflow;
 - implement grid, matrix, staged and multi-indicator/multi-timeframe search;
 - support batch OHLC datasets and chronological day/month/custom splits;
 - add diagnostics, candidate comparisons, acceptance/rejection, out-of-sample
@@ -429,15 +437,17 @@ Detailed tasks: CTP-150–156.
 
 ## Post-MVP Epic 15 — Persistence and portable data workflows
 
-- migrate safe IndexedDB/localStorage user workflows to versioned SQLite
-  persistence, reusing the current `node:sqlite` WAL storage implementation;
+- reimplement approved user-visible persistence workflows using the current
+  versioned SQLite/`node:sqlite` WAL storage implementation; convert legacy
+  user data only through a separately approved, validated import process;
 - persist drawings/overlays, chart layouts, indicator configuration,
   replay/backtest settings, optimizer seeds, presets and result metadata;
 - add streaming/chunked CSV/JSON OHLC/trade-history import and data validation;
 - add export for candles, signals, trade history, P&L, replay/backtest and
   optimizer results;
-- add validated Signal config/seed import compatibility with preview,
-  mapping report and rollback-safe apply.
+- if the product owner approves legacy user-data import, provide a one-way
+  validated data conversion with preview, mapping report and rollback-safe
+  apply; do not provide old Signal runtime/API/plugin compatibility.
 
 Detailed tasks: CTP-160–164.
 
@@ -477,10 +487,10 @@ compatibility and benchmark impact.
 
 ## Program completion and traceability
 
-Every user-visible feature in `REFERENCE-FEATURE-CATALOG.md` must be marked as
-already implemented with parity evidence, migrated with acceptance tests,
-replaced by an approved desktop/library equivalent, explicitly excluded for a
-security/legal reason, or left as a named product decision. “All Signal
-features” refers to behavior and workflows, **not** carrying the legacy
-userscript architecture, browser monkey-patches, insecure endpoint handling or
-browser memory model into the desktop app.
+Every relevant user-visible feature in `REFERENCE-FEATURE-CATALOG.md` must have
+an explicit preserve/reimplement, improve, replace, exclude, or unresolved
+disposition with current-head evidence and acceptance tests. “All Signal
+features” refers to approved behaviour and workflows, **not** carrying legacy
+source code, APIs, indicator types, runtime, userscript architecture, browser
+monkey-patches, insecure endpoint handling, or browser memory model into the
+desktop app. Follow the [mandatory pre-implementation guardrails](../governance/pre-implementation-alignment-guardrails.md).
