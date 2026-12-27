@@ -342,4 +342,4 @@ Before relying on this audit for a later release, refresh exact commit SHAs, ins
 - [MVP implementation backlog](../roadmap/mvp-implementation-backlog.md)
 - [Reference feature catalogue](../product/reference-feature-catalog.md)
 - [Verification and release gates](../quality/verification-release-roadmap.md)
-- [Exit Plan architecture discovery](../../Exit-Plan-Architecture-Discovery.md) (canonical Library document, if available in the active project workspace)
+- Canonical Exit Plan architecture discovery record maintained separately in the ChatGPT Library at `/ERC-Chart-Desktop-App/Exit-Plan-Architecture-Discovery.md`; consult that living record when working on Exit Plan. It is not a repository-relative file.
