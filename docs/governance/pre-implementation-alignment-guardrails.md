@@ -116,7 +116,7 @@ The ADR-001 direction is correct, but active backlog wording contradicts or weak
 - CTP-076 said “Migrate and verify all 21 Signal plugin indicator definitions”.
 - Several CTP replay/backtest tasks described behaviour as “Signal-compatible” or “migrated”.
 
-These are terminology/scope defects, not proof that the whole architecture is wrong. Active wording must be corrected to say requirement extraction, independent ERC-native reimplementation, and behavioural parity. No task may authorize source copying or legacy compatibility.
+These are terminology/scope defects, not proof that the whole architecture is wrong. The companion backlog edits in this change replace these active phrasings with requirement extraction, independent ERC-native reimplementation, behavioural parity, and explicitly bounded data-only conversion where separately approved. Keep those corrections intact in future refinements. No task may authorize source copying or legacy compatibility.
 
 ### 4.2 Signal inventory is behind current Signal HEAD
 
