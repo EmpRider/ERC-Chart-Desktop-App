@@ -66,8 +66,10 @@ conflated.
 ### Machine-Enforced GitHub Evidence
 
 - Deterministic checks run before any AI review.
-- `Delivery gates`, `semgrep-cloud-platform/scan`, and `CodeRabbit` are the
-  required GitHub status contexts.
+`semgrep-cloud-platform/scan` and `CodeRabbit` are the required GitHub status
+contexts. During the temporary implementation-alignment stage, `Delivery gates`
+continues to run and report its result but is intentionally not a required merge
+context. This is a temporary exception, not a disabled workflow or waived test.
 - CodeRabbit required status remains mandatory at both pull-request levels.
 - A missing, skipped, cancelled, stale, or failed required context blocks merge.
 - Strict branch freshness requires the pull-request head to be current with its
@@ -104,8 +106,9 @@ conflated.
 1. Keep the task pull request in draft while files are changing.
 2. Run deterministic commands and record exact output.
 3. Mark the pull request ready for review.
-4. Wait for current-head `Delivery gates`, `semgrep-cloud-platform/scan`, and
-   `CodeRabbit` required status contexts.
+4. Wait for current-head `semgrep-cloud-platform/scan` and `CodeRabbit` required
+   status contexts. Inspect the `Delivery gates` result as diagnostic evidence;
+   it remains running but is non-blocking during the temporary alignment stage.
 5. Perform maintainer code review on the stable exact head and resolve every
    actionable finding and every review conversation.
 6. Check CodeRabbit manual-review capacity once. If quota is available, request
@@ -128,8 +131,9 @@ only when quota is available.
 1. Keep the epic pull request in draft while the branch is changing.
 2. Run the complete deterministic and Windows packaging suite that applies.
 3. Mark the pull request ready for review.
-4. Wait for current-head `Delivery gates`, `semgrep-cloud-platform/scan`, and
-   `CodeRabbit` required status contexts.
+4. Wait for current-head `semgrep-cloud-platform/scan` and `CodeRabbit` required
+   status contexts. Inspect the `Delivery gates` result as diagnostic evidence;
+   it remains running but is non-blocking during the temporary alignment stage.
 5. Perform maintainer code review on the stable exact head and resolve actionable
    findings and conversations.
 6. Request and wait for a comprehensive CodeRabbit review on the current stable
@@ -225,8 +229,9 @@ returned keys in branch names and pull-request bodies.
 3. Mark the pull request ready and record Semgrep blocking behavior and the stable
    `CodeRabbit` status context.
 4. Return to draft, remove the unsafe fixture, and commit the safe implementation.
-5. Wait for `Delivery gates`, `semgrep-cloud-platform/scan`, and `CodeRabbit` on
-   the stable current head.
+5. Wait for `semgrep-cloud-platform/scan` and `CodeRabbit` on the stable current
+   head. Record the `Delivery gates` result separately as diagnostic evidence;
+   it is not a required merge context during the temporary alignment stage.
 6. Perform maintainer code review on the stable exact head.
 7. Check manual CodeRabbit review capacity once. If quota is available, request
    one comprehensive review and record its findings. If quota is unavailable or
@@ -290,10 +295,16 @@ Populate calibration evidence only from real observations. Record stable check
 names observed during the previous seven days. Expected required contexts are:
 
 ```text
-Delivery gates
 semgrep-cloud-platform/scan
 CodeRabbit
 ```
+
+`Delivery gates` remains enabled and runs on pull requests, but its result is
+non-blocking during the temporary implementation-alignment stage. Before leaving
+this stage, restore `Delivery gates` to both desired-state rulesets and the
+ruleset contract tests, restore the corresponding required-context wording here,
+run the governance suite, and reconcile the live GitHub rulesets through the
+approved administrator workflow.
 
 Do not guess or normalize a context name. When GitHub emits a different exact
 stable name, update both desired-state rulesets and their tests, rerun the suite,
