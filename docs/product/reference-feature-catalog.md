@@ -2,7 +2,7 @@
 
 Version: 2.0 draft
 Inventory snapshot: Signal `master` at `c2390644d943335a83c3efbdb7d9a64237534e21` (read-only inspection, 2026-12-08)
-Purpose: Trace every Signal user-visible feature to an ERC implementation, an approved migration task, a library-backed replacement, or an explicit security/legal exclusion.
+Purpose: Historical read-only inventory of Signal behaviour used to derive ERC-native requirements, acceptance fixtures, replacements, improvements, or explicit exclusions. This is not a source-migration plan.
 
 > **Read-only constraint confirmed:** The Signal project at `d:\Trading\binomo\Signal` was inspected read-only. No file in Signal was created, modified, renamed, or deleted. No Signal dependency, build config, Git history, or working-tree change was made.
 
@@ -10,7 +10,9 @@ Purpose: Trace every Signal user-visible feature to an ERC implementation, an ap
 
 ## 1. Scope and interpretation
 
-The requirement is full **behavioral feature parity** for safe, user-visible Signal capabilities. It is NOT a requirement to preserve Signal's userscript packaging, custom chart renderer, IndexedDB implementation, browser memory model, or internal class structure.
+This catalogue is a dated Signal source/feature inventory. Its snapshot commit is older than the Signal main HEAD inspected in the 2026-12-27 pre-implementation audit; therefore it is not a complete current-head inventory or current ERC status report. Refresh the inventory against the exact Signal commit before using it to scope new work.
+
+The product requirement is to account for approved, safe, user-visible behaviour and give each capability a preserve/reimplement, improve, replace, exclude, or unresolved disposition. It is NOT a requirement to preserve Signal source, userscript packaging, custom chart renderer, IndexedDB implementation, browser memory model, internal classes, old indicator types, or old APIs. Follow the [mandatory pre-implementation guardrails](../governance/pre-implementation-alignment-guardrails.md).
 
 **Disposition labels** (every catalogue row ends in exactly one):
 
@@ -544,9 +546,9 @@ Coverage disposition for first-party `src/` files (201 non-test + 98 test = 299)
 
 ## 24. Final completeness assessment
 
-**Inspected:** all 299 first-party `src/` files enumerated (201 non-test mapped to features/infrastructure; 98 tests classified as test coverage); root `binomo-chart-demo.user.js`, `deriv-chart-demo.user.js`, `rollup.config.js`, `package.json`, scripts, docs, 4 pine scripts, optimizer scripts. Signal repo read-only at `master` c239064; **Signal not modified**; no ERC-Chart application code, dependencies, or unrelated files changed.
+**Historical inspection:** all 299 first-party `src/` files enumerated (201 non-test mapped to features/infrastructure; 98 tests classified as test coverage); root `binomo-chart-demo.user.js`, `deriv-chart-demo.user.js`, `rollup.config.js`, `package.json`, scripts, docs, 4 pine scripts, optimizer scripts. Signal repo read-only at `master` c239064; **Signal not modified**; no ERC-Chart application code, dependencies, or unrelated files changed.
 
-**Completeness gate:**
+**Historical completeness gate (for the recorded snapshot only; not current Signal HEAD):**
 
 - [x] Every relevant first-party source file has an explicit coverage disposition (§21).
 - [x] All discovered product capabilities represented (§4 feature map).
