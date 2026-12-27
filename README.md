@@ -19,6 +19,7 @@ Key references:
 - [Data-integrity validation evidence](docs/implementation/validation/data-integrity-phase6-validation.md)
 - [Indicator SDK v2 status and evidence](docs/implementation/validation/indicator-sdk-v2-status-and-evidence.md)
 - [Delivery governance](docs/governance/delivery-governance.md)
+- [Pre-implementation alignment guardrails](docs/governance/pre-implementation-alignment-guardrails.md)
 - [Release changelog](docs/releases/CHANGELOG.md)
 
 ## Validation and release status
