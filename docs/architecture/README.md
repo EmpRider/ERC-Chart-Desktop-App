@@ -11,6 +11,7 @@ This is the current architecture entry point. The original combined MVP specific
 - [Indicator SDK implementation decisions](indicator-sdk-design.md)
 - [Provider SDK implementation decisions](provider-sdk-design.md)
 - [Architecture decision records](decisions.md)
+- [Pre-implementation alignment guardrails](../governance/pre-implementation-alignment-guardrails.md) — mandatory boundary for using Signal as a read-only behavioural reference.
 - [Frozen contract baseline v1](contracts/contract-baseline-v1.md)
 - [Risk and execution design](risk-and-execution-design.md)
 
