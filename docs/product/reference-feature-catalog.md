@@ -286,7 +286,7 @@ Each has a `plugin.json`; built as separate `dist/v2/indicator-<name>.user.js` b
 
 ### 6.3 Four Pine reference scripts
 
-`ADX-DI Profile.pine`, `ATR Rope.pine`, `Autonomous Recursive Moving Average.pine`, `RSI Footprint Profile.pine` under `pinescripts/`. Behavioral references for porting into ERC Indicator SDK — **not** a reason to add a Pine interpreter or second runtime. **Status:** DOCUMENTED_ONLY / MEDIUM.
+`ADX-DI Profile.pine`, `ATR Rope.pine`, `Autonomous Recursive Moving Average.pine`, `RSI Footprint Profile.pine` under `pinescripts/`. Behavioural references for deriving requirements and deterministic fixtures for new ERC Indicator SDK implementations — do not port Pine source or add a Pine interpreter or second runtime. **Status:** DOCUMENTED_ONLY / MEDIUM.
 
 ---
 
