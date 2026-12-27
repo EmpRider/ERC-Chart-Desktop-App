@@ -101,7 +101,7 @@ The eight Signal built-in indicators, 21 plugin indicators, TA functions, plotti
 
 ## 4. Audit findings that must not recur
 
-The 2026-12-27 read-only audit identified the following concrete documentation, validation, and implementation-status risks.
+The 2026-12-27 read-only audit identified the following concrete documentation, validation, and implementation-status risks. The conflicting active-document wording listed below describes the audit baseline before this guardrail branch's corrections; those corrections are being applied in this documentation change and must remain intact when the branch is reviewed or merged.
 
 ### 4.1 Conflicting migration language in active documents
 
