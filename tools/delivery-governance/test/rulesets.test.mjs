@@ -3,10 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const root = new URL("../../../", import.meta.url);
-const REQUIRED_CONTEXTS = [
-  "CodeRabbit",
-  "semgrep-cloud-platform/scan",
-];
+const REQUIRED_CONTEXTS = ["CodeRabbit", "semgrep-cloud-platform/scan"];
 
 async function ruleset(name) {
   return JSON.parse(
@@ -59,14 +56,13 @@ test("epic ruleset enforces solo-maintainer task review gates", async () => {
   assertSoloMaintainer(document, "squash");
 });
 
-
 test("Delivery gates workflow remains enabled but non-blocking during alignment", async () => {
   const workflow = await readFile(
     new URL(".github/workflows/delivery-gates.yml", root),
     "utf8",
   );
   assert.match(workflow, /^name: Delivery gates$/m);
-  assert.match(workflow, /^  pull_request:$/m);
-  assert.match(workflow, /^  delivery-gates:$/m);
-  assert.match(workflow, /^    if: always\(\)$/m);
+  assert.match(workflow, /^[ ]{2}pull_request:$/m);
+  assert.match(workflow, /^[ ]{2}delivery-gates:$/m);
+  assert.match(workflow, /^[ ]{4}if: always\(\)$/m);
 });
