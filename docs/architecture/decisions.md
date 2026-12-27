@@ -19,7 +19,7 @@ The supplied Signal project contains useful chart, indicator, Binomo, replay, ba
 
 ### Decision
 
-Use the Signal project only for behavioral evidence, protocol investigation, parity tests, and the post-MVP feature catalogue. Do not copy its application architecture or treat its source modules as the ERC-chart foundation.
+Use the Signal project only as a read-only source of behavioural evidence, protocol investigation, black-box parity tests, and a dated feature-requirements catalogue. Do not copy its application architecture, source modules, classes, APIs, runtime, or plugin contracts, and do not maintain legacy compatibility solely for Signal. Reimplement approved behaviour through independently designed ERC-chart contracts. Follow the [mandatory pre-implementation alignment guardrails](../governance/pre-implementation-alignment-guardrails.md).
 
 ### Consequences
 
