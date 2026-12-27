@@ -563,7 +563,7 @@ Coverage disposition for first-party `src/` files (201 non-test + 98 test = 299)
 
 **Remaining gaps:** Plugin detail (I-11) is now statically re-inspected for all 21 plugins; only framework-helper internals and runtime NaN semantics remain unverified. MTF cache invalidation fix (I-03), stake-limit enforcement (I-04), payout persistence decision (I-02), and TA parity test gaps (I-12) remain open and must be resolved before ERC-Chart implementation planning for those areas.
 
-**Destination:** `d:\Trading\binomo\ERC-Chart-Desktop-App\docs\architecture\v1\REFERENCE-FEATURE-CATALOG.md` (this file).
+**Repository path:** `docs/product/reference-feature-catalog.md`. The historical destination note in the original inventory referred to an earlier repository layout.
 
 **Validation performed:** Markdown structure reviewed; headings align with mission §10 (24 sections); all file:line references point to verified Signal source; no Signal source code copied into this document (behavior only).
 
