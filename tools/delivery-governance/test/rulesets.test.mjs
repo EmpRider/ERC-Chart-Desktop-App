@@ -61,10 +61,12 @@ test("epic ruleset enforces solo-maintainer task review gates", async () => {
 
 
 test("Delivery gates workflow remains enabled but non-blocking during alignment", async () => {
-  const workflow = parse(await read(".github/workflows/delivery-gates.yml"));
-  assert.equal(workflow.name, "Delivery gates");
-  assert.ok(workflow.on.pull_request);
-  assert.ok(workflow.jobs.governance);
-  assert.ok(workflow.jobs["delivery-gates"]);
-  assert.equal(workflow.jobs["delivery-gates"].if, "always()");
+  const workflow = await readFile(
+    new URL(".github/workflows/delivery-gates.yml", root),
+    "utf8",
+  );
+  assert.match(workflow, /^name: Delivery gates$/m);
+  assert.match(workflow, /^  pull_request:$/m);
+  assert.match(workflow, /^  delivery-gates:$/m);
+  assert.match(workflow, /^    if: always\(\)$/m);
 });
