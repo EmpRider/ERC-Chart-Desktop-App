@@ -70,7 +70,7 @@ jobs:
                 *) docs_only=false ;;
               esac
               case "$file" in
-                .github/workflows/delivery-gates.yml|tools/delivery-governance/*) ;;
+                .github/workflows/delivery-gates.yml|.github/rulesets/*|docs/governance/*|tools/delivery-governance/*) ;;
                 *) governance_only=false ;;
               esac
             done
