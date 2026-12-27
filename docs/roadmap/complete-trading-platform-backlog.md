@@ -138,9 +138,9 @@ to attempts to disguise or route around that policy.
 2. Keep the existing klinecharts renderer and Indicator Runtime/SDK. Do not
    transplant Signal's chart engine, UI, CandleDataStore, TA engine or browser
    runtime into ERC-Chart.
-3. Reuse Signal only after a source-level semantic review and deterministic
-   parity fixtures. Port pure domain logic selectively; do not copy large
-   legacy classes wholesale.
+3. Use Signal only as read-only evidence to derive approved requirements and
+   deterministic parity fixtures. Reimplement required domain logic through
+   ERC-native contracts; do not copy/port Signal source or preserve its APIs.
 4. Strategy logic emits a typed trade intent; it never calls a broker directly.
    Every live order must pass the central Risk Engine and Execution Router.
 5. Use official, documented broker APIs and only providers whose terms permit
@@ -211,7 +211,7 @@ capabilities.
 
 | ID      | Priority | Task                                                                                                                                                                                | Dependencies / acceptance evidence                                                                                                                                                                                  |
 | ------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CTP-020 | P1       | Build a read-only inventory of Signal's chart, candle, TA, MTF, replay, backtest, stake, optimizer, storage and executor modules.                                                   | CTP-001. Record exact inspected commit `c239064` or a newer separately verified snapshot; preserve Signal's dirty/untracked state.                                                                                  |
+| CTP-020 | P1       | Build a read-only inventory of Signal's chart, candle, TA, MTF, replay, backtest, stake, optimizer, storage and executor modules.                                                   | CTP-001. Record the exact Signal HEAD inspected (the 2026-12-27 audit baseline is `a975428ebbd8a183ba890e8944798a713ae0e14d`); treat older catalogue snapshots as historical and keep the Signal checkout read-only.                                                                                  |
 | CTP-021 | P1       | Extract and specify the required time/MTF semantics observed in Signal, then compare them with ERC Data Service and Indicator Runtime.                                                                         | CTP-020. Add fixtures for confirmed vs rolling HTF alignment, cursor boundaries, gaps, timezone and no-lookahead. Do not transplant or reuse Signal implementation; implement missing approved semantics through ERC-native contracts.                                                      |
 | CTP-022 | P1       | Extract Signal binary-options outcome and payout semantics into provider-neutral domain requirements.                                                                               | CTP-020. Specify entry/expiry/settlement, payout ratio, ties/neutral results, missing candle, market closure and data quality semantics. Distinguish this from conventional order fills.                            |
 | CTP-023 | P1       | Verify all four Signal stake modes and historical state reconstruction semantics.                                                                                                   | CTP-020. Golden fixtures cover win/loss/neutral runs, max steps, restart/reconstruction, stake rounding, insufficient balance and overflow. No production risk behavior is inferred from legacy backtest behavior.  |
@@ -259,9 +259,9 @@ domain semantics to produce repeatable, bias-resistant simulation.
 | CTP-052 | P1       | Implement replay cursor/session lifecycle using the ERC Data Service, not a second candle store.                                                                                           | CTP-050. Main live charts are unaffected; start/pause/step/speed/seek/reset/dispose tests pass.                                                                    |
 | CTP-053 | P1       | Implement conventional OHLC/tick backtest execution model with configurable fees/slippage/fill policy.                                                                                     | CTP-050/051. Intrabar ambiguity, next-event ordering, gaps, stale data and lookahead counterexamples are covered.                                                  |
 | CTP-054 | P1       | Implement fixed-expiry/binary-contract simulator as a separate product-specific simulator.                                                                                                 | CTP-022/023/050. Entry, expiry, settlement, payout, tie/neutral and missing-data behavior have golden tests.                                                       |
-| CTP-055 | P1       | Add Signal parity fixtures for approved MTF, replay, outcome and stake semantics.                                                                                                          | CTP-021–025, CTP-052–054. Every reimplemented behaviour has a source-evidenced requirement, deterministic fixture, and explicit documented intentional difference where applicable.                                  |
+| CTP-055 | P1       | Add deterministic behavioural fixtures for approved MTF, replay, outcome and stake requirements observed in Signal.                                                                                                          | CTP-021–025, CTP-052–054. Every reimplemented behaviour has a source-evidenced requirement, deterministic fixture, and explicit documented intentional difference where applicable.                                  |
 | CTP-056 | P1       | Run backtests in a supervised worker/utility process with bounded memory, cancellation, progress and deterministic restart.                                                                | CTP-050–055. UI remains responsive; worker crash/timeout/stale-generation tests pass.                                                                              |
-| CTP-057 | P1       | Add Signal-compatible evaluation controls: hedge/both-direction mode, calculation timeframe, flat-candle policy, finalized-candle cutoff, per-indicator overrides and signal skip reasons. | CTP-053–056. Inputs are explicit/versioned and golden tests reproduce the documented legacy semantics or approved differences.                                     |
+| CTP-057 | P1       | Specify and implement approved evaluation controls: hedge/both-direction mode, calculation timeframe, flat-candle policy, finalized-candle cutoff, per-indicator overrides and signal skip reasons. | CTP-053–056. Inputs are explicit/versioned and golden tests reproduce the source-observed semantics or approved intentional differences.                                     |
 | CTP-058 | P1       | Implement backtest signal-flow/diagnostic traces and chart/result navigation.                                                                                                              | CTP-053–057. Collected/accepted/skipped/deduplicated signals have stable reasons and IDs; clicking a result locates its candle without loading a second data copy. |
 | CTP-059 | P1       | Implement backtest run persistence, JSON result export/import and reproducible run metadata.                                                                                               | CTP-056–058/100. Data range, instrument, timeframe, indicator/plugin versions, configuration, engine version and payout/fill assumptions are stored with each run. |
 
@@ -287,10 +287,10 @@ broker side effects.
 | CTP-072 | P1       | Implement shared live/paper/backtest/replay strategy conformance tests.                                                                                                                              | CTP-070–071. Equivalent input streams produce equivalent strategy decisions across non-execution modes.                                                                                                |
 | CTP-073 | P2       | Add strategy optimization parameter spaces and reproducible optimization reports.                                                                                                                    | CTP-055/070–072. Optimizer never sends live orders; data splits and overfitting controls are explicit.                                                                                                 |
 | CTP-074 | P1       | Complete the ERC-native Indicator SDK behaviour required by approved authoring semantics observed in Signal: `series`, persistent state, history/offset/nz, signal helpers, price sources, MTF security/timeframe and math helpers.    | CTP-027–029. Implementations follow current ERC public SDK contracts; all authoring calls compile to bounded, validated host operations and cannot access chart/Electron internals.                                   |
-| CTP-075 | P1       | Close the TA API parity gaps: MACD, Bollinger Bands, Stochastic, True Range, ADX compatibility/output shape, linear regression, standard deviation, rolling sum, source and normalize.               | CTP-028/074. Incremental and batch results match golden fixtures, including warm-up, NaN, provisional-bar, period boundary and MTF behavior.                                                           |
+| CTP-075 | P1       | Close approved TA behavioural coverage gaps: MACD, Bollinger Bands, Stochastic, True Range, ADX output semantics, linear regression, standard deviation, rolling sum, source and normalize.               | CTP-028/074. Incremental and batch results match golden fixtures, including warm-up, NaN, provisional-bar, period boundary and MTF behavior.                                                           |
 | CTP-076 | P1       | Independently reimplement and verify each approved Signal plugin indicator's required domain behaviour through ERC plugin/Indicator SDK contracts.                                                                                            | CTP-027–029/074–075. Inputs/defaults/ranges, output names, panel/overlay placement, plots, signal directions, dependencies and cleanup have parity fixtures; existing ERC examples are not duplicated. |
 | CTP-077 | P1       | Implement remaining Signal plot semantics through klinecharts indicators/overlays and the existing Indicator SDK plot protocol.                                                                      | CTP-027–029/076. Line, hline, histogram, bands/fill, shapes, text, boxes/segments and background/grid behaviors are mapped; no Signal Canvas renderer is ported.                                       |
-| CTP-078 | P1       | Add complete indicator library UX: search/category, add/remove/enable/disable, duplicate instances, input/style editing, pane controls, defaults, saved presets and compatible config import/export. | CTP-071/076/077/110. Workspace restore and config migrations are tested; UI exposes only capabilities supported by the installed plugin manifest.                                                      |
+| CTP-078 | P1       | Add complete indicator library UX: search/category, add/remove/enable/disable, duplicate instances, input/style editing, pane controls, defaults, saved presets and versioned ERC-native config import/export. | CTP-071/076/077/110. Workspace restore and config migrations are tested; UI exposes only capabilities supported by the installed plugin manifest.                                                      |
 | CTP-079 | P1       | Enforce indicator/strategy runtime resource budgets and cleanup across add/remove/reconfigure/chart close.                                                                                           | CTP-056/071/076. Repeated lifecycle tests show no retained workers, listeners, large arrays or stale results; quotas and timeout failures are visible.                                                 |
 
 ### Epic CTP-08 — Risk Engine and safety controls
@@ -346,7 +346,7 @@ experience.
 | CTP-115 | P1       | Add audit/diagnostics UI with provider health, stale-data, risk denial, reconciliation and recovery guidance.                                                                     | CTP-031/080–083/092/103. Secrets are redacted; user can diagnose failures and safely stop trading.                                                                      |
 | CTP-116 | P2       | Run full accessibility and Windows Electron E2E review using BrowserMCP where its supported surface permits.                                                                      | UI tasks complete. Keyboard/focus/reader, multi-window, scale/DPI and failure-state paths verified; do not silently substitute Playwright if BrowserMCP is unavailable. |
 | CTP-117 | P1       | Add the replay/backtest/stake configuration UX, including payout, stake base, mode/step limits, calculation timeframe, hedge mode, flat-candle rules and clear simulation labels. | CTP-054/057/140–143. Every setting is versioned and persisted; simulated settings cannot leak into a live provider profile.                                             |
-| CTP-118 | P2       | Migrate Signal toast/notification and settings-form UX into accessible desktop notifications and schema-driven forms.                                                             | CTP-078/110/114. Notifications are non-blocking, deduplicated and actionable; form constraints come from validated SDK/domain schemas.                                  |
+| CTP-118 | P2       | Derive notification and settings-form requirements from Signal, then implement accessible desktop notifications and schema-driven forms.                                                             | CTP-078/110/114. Notifications are non-blocking, deduplicated and actionable; form constraints come from validated SDK/domain schemas.                                  |
 
 ### Epic CTP-12 — Production readiness and operations
 
@@ -391,8 +391,7 @@ simulation policies; never confuse them with live risk authorization.
 
 ### Epic CTP-15 — Optimizer, seed management and reports
 
-**Goal:** Migrate the Signal optimizer workflows while adding reproducibility
-and out-of-sample controls.
+**Goal:** Reimplement approved optimizer workflows as ERC-native reproducible research tools with out-of-sample controls.
 
 | ID      | Priority | Task                                                                                                                          | Dependencies / acceptance evidence                                                                                                      |
 | ------- | -------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -414,7 +413,7 @@ persistence while preserving portable user workflows.
 | CTP-160 | P1       | Add versioned persistence for chart drawings/overlays, layout, indicator configs, replay/backtest settings, seeds and presets. | CTP-052/078/150. SQLite transactions, workspace schema migration and crash restore are tested; drawings are no longer silently session-only. |
 | CTP-161 | P1       | Implement CSV/JSON OHLC dataset import with streaming/chunking and validation.                                                 | CTP-032/150/156. Malformed rows, duplicate timestamps, timezone, precision and large files produce bounded diagnostics, not renderer OOM.    |
 | CTP-162 | P1       | Implement CSV/JSON export for candles, signals, trade history, P&L, backtest and optimizer results.                            | CTP-059/133/135/155. Export filters, schema/version, redaction and large-file streaming are verified.                                        |
-| CTP-163 | P1       | Add import/export compatibility adapters for Signal indicator/workspace/seed JSON formats.                                     | CTP-027/078/150/161. Import preview, schema validation, mapping report and rollback-safe apply are available; source files remain unchanged. |
+| CTP-163 | P1       | If explicitly approved, add a one-way data converter for selected Signal indicator/workspace/seed JSON files; do not implement legacy plugin, indicator API, runtime, or schema compatibility.                                     | CTP-027/078/150/161. Explicit product-owner approval, import preview, schema validation, mapping report, rollback-safe apply, and tests prove the output is native ERC data; no legacy runtime compatibility is introduced. |
 | CTP-164 | P2       | Add optional spreadsheet export only if CSV/HTML reporting cannot satisfy confirmed workflow requirements.                     | CTP-155/162. Library/dependency evaluated first; no large office suite is added without a measured need.                                     |
 
 ### Epic CTP-17 — Desktop resource isolation and memory safety
@@ -486,7 +485,7 @@ files simultaneously.
 
 - ERC baseline/test/release analysis (CTP-001–003).
 - dependency/security analysis (CTP-010–012).
-- Signal migration and semantic parity analysis (CTP-020–024).
+- Signal read-only behavioural inventory and domain-requirement analysis (CTP-020–024).
 - broker capability/terms research for candidate providers (CTP-004–006).
 - trading domain/contract alternatives (CTP-040–043), using findings from the
   above but not committing an unapproved design.
@@ -496,8 +495,8 @@ files simultaneously.
 - Security dependency remediation owner owns dependency manifests/lockfile.
 - Release contract owner owns version contract and associated packaging tests.
 - Audit pipeline owner owns audit script and toolchain validation.
-- Signal migration assessment owner owns only the migration mapping/fixtures
-  once the target behavior is approved; no edits to the Signal repository.
+- Behavioural traceability owner owns only the requirement mapping/fixtures
+  after target behaviour is approved; no edits to the Signal repository.
 
 Changes sharing `package.json`, `package-lock.json`, packaging contract or CI
 workflow must be serialized or integrated by one owner. Run the complete
