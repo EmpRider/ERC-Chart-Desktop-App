@@ -114,6 +114,10 @@ test("solo-maintainer amendment preserves the enforceable boundary", async () =>
 
 test("delivery workflow executes every governance verification command", async () => {
   const workflow = await read(".github/workflows/delivery-gates.yml");
+  assert.ok(
+    workflow.includes(".github/workflows/delivery-gates.yml|.github/rulesets/*|docs/governance/*|tools/delivery-governance/*"),
+    "ruleset and governance-document changes must skip the application suite",
+  );
   for (const command of [
     "npm install --global npm@12.0.2",
     "npm ci --ignore-scripts",
