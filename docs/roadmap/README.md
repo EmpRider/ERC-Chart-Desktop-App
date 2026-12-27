@@ -9,6 +9,10 @@ The MVP backlog and Complete Trading Platform (CTP) programme backlog remain sep
 3. [Quality and release criteria](../quality/verification-release-roadmap.md) — test strategy, acceptance, risks, open decisions, and release sequencing.
 4. [Dated ECDD-281–287 traceability snapshot](traceability/2026-12-10-ecdd-281-287-snapshot.md) — historical Jira/source comparison, not current-main verification.
 
+## Mandatory pre-implementation guardrail
+
+Read [Pre-Implementation Alignment Guardrails](../governance/pre-implementation-alignment-guardrails.md) before refining or implementing Signal-derived behaviour, indicator/TA parity, replay/backtesting, Exit Plan, or other cross-cutting features. Signal is a read-only behavioural reference; backlog terminology cannot authorize source migration or legacy compatibility.
+
 ## Planning rules
 
 - MVP acceptance is not evidence that CTP capabilities exist.
